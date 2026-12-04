@@ -211,13 +211,23 @@
           <a href="genealogy.html" class="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-black text-xs shadow-xs flex items-center gap-1.5 transition" title="檢視地主家族譜系、長輩婚姻與人物情報網絡圖譜">
             <span>🌳</span> 家族譜系與人物圖譜
           </a>
+          <button type="button" onclick="toggleFilterSidebar()" id="btnHeaderFilterSidebar" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 font-black text-xs border border-sky-500/60 shadow-xs flex items-center gap-1.5 transition cursor-pointer" title="開啟/收合右側家族與居住地篩選側欄">
+            <span>👥</span> 家族/篩選側欄
+          </button>
 
 
         </div>
       </div>
 
-      <!-- 主畫面統計總覽：以「戶（全區 68 戶）」為分母，一戶有人簽回即視同該戶同意 -->
-      <div class="space-y-4 mb-2">
+      <!-- 主畫面統計總覽（可折疊） -->
+      <div class="flex items-center justify-between cursor-pointer select-none py-1 mb-2 group" onclick="toggleCollapsibleSection('secStatsBody', 'chevStats')">
+        <span class="text-xs font-black text-slate-300 group-hover:text-white flex items-center gap-1.5 transition">
+          <span id="chevStats" class="inline-block transition-transform duration-200 text-sky-400">▼</span>
+          <span>📊 全區同意率與拜訪進度統計總覽（點擊可收合／展開）</span>
+        </span>
+        <span class="text-[11px] text-slate-400 group-hover:text-slate-200">收合可騰出更多塔圖空間</span>
+      </div>
+      <div id="secStatsBody" class="space-y-4 mb-2">
         <!-- 核心同意戶數與百分比四大指標卡 (分母：68戶) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-center">
           <div class="p-3.5 bg-slate-800/90 rounded-xl border border-slate-700 flex flex-col justify-between">
@@ -312,9 +322,13 @@
         </div>
       </div>
 
-      <div class="text-xs text-slate-500 flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span>現場作業機制：<strong>尚未接觸者不填色</strong>；有接觸但不填表方可回報；<strong>正式問卷必須有簽名</strong></span>
+      <div class="flex items-center gap-2 flex-wrap">
+        <div id="activeFilterStatusPill" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-xl bg-sky-950/90 border border-sky-500/70 text-sky-200 text-xs font-black">
+          <span id="activeFilterStatusText">篩選中</span>
+          <button type="button" onclick="clearSurnameFilter()" class="ml-1 px-1.5 py-0.2 rounded bg-sky-800 hover:bg-sky-700 text-white text-[10px] cursor-pointer">✕ 清除</button>
+        </div>
+        <button type="button" onclick="toggleAllSections(true)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer">📂 全部展開</button>
+        <button type="button" onclick="toggleAllSections(false)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer">📁 全部收合</button>
       </div>
     </div>
 
@@ -363,42 +377,20 @@
     
     <!-- 塔圖顯示區塊容器 (切換為「依門牌號碼」時完整隱藏) -->
     <div id="towerTablesSection" class="space-y-6">
-    <!-- 同姓家族關聯快捷篩選與標記列 -->
-    <div class="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <span class="text-sm font-black text-slate-100 flex items-center gap-1.5">
-          <span>👥</span> 同姓氏家族關聯標記
-        </span>
-        <div class="flex items-center gap-2 flex-wrap">
-          <button type="button" id="btnDualRoadFilter" onclick="toggleDualRoadFilter()" class="px-3 py-1.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/70 text-xs font-black transition flex items-center gap-1.5 shadow-xs cursor-pointer" title="高亮顯示同時持有建物與道路用地的 11 位關鍵地主">
-            <span>🛣️</span> 雙重持分（建物＋道路）11人
-          </button>
-          <button type="button" id="btnResOnsite" onclick="toggleResZoneFilter('onsite')" class="px-2.5 py-1.5 rounded-xl bg-emerald-950/70 hover:bg-emerald-900 text-emerald-300 border border-emerald-600/60 text-xs font-black transition flex items-center gap-1 shadow-xs cursor-pointer" title="高亮顯示住址在基地內的屋主">🏠 基地內(53)</button>
-          <button type="button" id="btnResNearby" onclick="toggleResZoneFilter('nearby')" class="px-2.5 py-1.5 rounded-xl bg-sky-950/70 hover:bg-sky-900 text-sky-300 border border-sky-600/60 text-xs font-black transition flex items-center gap-1 shadow-xs cursor-pointer" title="高亮顯示住基地外、但位於北投區或士林區的屋主">🚗 北投/士林(18)</button>
-          <button type="button" id="btnResFar" onclick="toggleResZoneFilter('far')" class="px-2.5 py-1.5 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-600/60 text-xs font-black transition flex items-center gap-1 shadow-xs cursor-pointer" title="高亮顯示住大台北其他區或外縣市的屋主">📮 他區/外縣市(15)</button>
-          <button type="button" onclick="clearSurnameFilter()" class="text-xs text-indigo-400 hover:text-indigo-300 font-bold underline cursor-pointer">
-            清除篩選 (顯示全部)
-          </button>
-        </div>
-      </div>
+    <!-- 同姓氏家族關聯標記已移至右側可收合側欄 (#filterSidebarDrawer) -->
 
-      <!-- 快速篩選按鈕列 (3 行顯示，大按鈕) -->
-      <div class="space-y-2" id="surnameFilterChips">
-        <!-- Populated by JS into 3 rows -->
-      </div>
-    </div>
-
-    <!-- 第一大區：明德路側 (217號 ➔ 235號 正向排列) -->
+    <!-- 第一大區：明德路側 (217號 ➔ 235號 正向排列，可折疊) -->
     <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
-      <div class="flex items-center justify-between border-b pb-2 flex-wrap gap-2">
+      <div class="flex items-center justify-between border-b pb-2 flex-wrap gap-2 cursor-pointer select-none group" onclick="toggleCollapsibleSection('secAreaABody', 'chevAreaA')">
         <h2 class="text-base font-black text-slate-900 flex items-center gap-2">
+          <span id="chevAreaA" class="inline-block transition-transform duration-200 text-sky-400 text-sm">▼</span>
           <span>📍 區域 A：臨明德路側（217號 至 235號 正向排列，共 10 棟）</span>
-          <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">前排幹道商住面</span>
+          <span class="text-xs font-bold text-sky-300 bg-sky-950/70 px-2 py-0.5 rounded border border-sky-700/70">前排幹道商住面</span>
         </h2>
-        <span class="text-xs text-slate-400">地號 62 ~ 53 • 土地面積約 99.14 坪 • 共 48 位所有權人份數</span>
+        <span class="text-xs text-slate-400 group-hover:text-slate-200">地號 62 ~ 53 • 約 99.14 坪（點擊收合）</span>
       </div>
 
-      <div class="overflow-x-auto">
+      <div id="secAreaABody" class="overflow-x-auto">
         <table id="tableAreaA" class="w-full border-collapse border border-slate-300 text-center shadow-xs bg-white rounded-xl overflow-hidden">
 <thead><tr class="bg-slate-100 text-slate-700 font-bold"><th class="p-2.5 border border-slate-300 w-14 bg-slate-200 text-[13px] font-black">樓層</th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">217號<br><span class="text-[11px] text-slate-500 font-normal">62地號(11.19坪)</span></th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">219號<br><span class="text-[11px] text-slate-500 font-normal">61地號(8.85坪)</span></th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">221號<br><span class="text-[11px] text-slate-500 font-normal">60地號(9.23坪)</span></th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">223號<br><span class="text-[11px] text-slate-500 font-normal">59地號(9.53坪)</span></th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">225號<br><span class="text-[11px] text-slate-500 font-normal">58地號(9.68坪)</span></th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">227號<br><span class="text-[11px] text-slate-500 font-normal">57地號(9.76坪)</span></th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">229號<br><span class="text-[11px] text-slate-500 font-normal">56地號(9.98坪)</span></th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">231號<br><span class="text-[11px] text-slate-500 font-normal">55地號(9.98坪)</span></th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">233號<br><span class="text-[11px] text-slate-500 font-normal">54地號(10.29坪)</span></th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">235號<br><span class="text-[11px] text-slate-500 font-normal">53地號(10.66坪)</span></th></tr></thead><tbody><tr><td class="p-2 border border-slate-300 font-black text-[13px] bg-slate-100 text-slate-800">4F</td><td class="p-1.5 border border-slate-300 cell-default cursor-pointer hover:shadow-md hover:ring-2 hover:ring-indigo-400 transition-all select-none align-middle" onclick="handleUnitClick('217號', '4F')" title="點擊選擇 217號 4F 拜訪結果">
             <div class="text-[12px] px-1.5 py-1.5 mb-1.5 last:mb-0 flex flex-col items-center justify-center rounded-lg border bg-slate-800/90 border-slate-600 text-slate-100" data-surname="蕭">
@@ -772,17 +764,18 @@
       </div>
     </div>
 
-    <!-- 第二大區：215巷2弄側 (14號 ➔ 2號 倒序排列) -->
+    <!-- 第二大區：215巷2弄側 (14號 ➔ 2號 倒序排列，可折疊) -->
     <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
-      <div class="flex items-center justify-between border-b pb-2 flex-wrap gap-2">
+      <div class="flex items-center justify-between border-b pb-2 flex-wrap gap-2 cursor-pointer select-none group" onclick="toggleCollapsibleSection('secAreaBBody', 'chevAreaB')">
         <h2 class="text-base font-black text-slate-900 flex items-center gap-2">
+          <span id="chevAreaB" class="inline-block transition-transform duration-200 text-indigo-400 text-sm">▼</span>
           <span>📍 區域 B：明德路 215 巷 2 弄側（14 號 至 2 號 倒序排列，共 7 棟）</span>
-          <span class="text-xs font-bold text-indigo-300 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">後排靜巷面 (空間背對背對映)</span>
+          <span class="text-xs font-bold text-indigo-300 bg-indigo-950/70 px-2 py-0.5 rounded border border-indigo-700/70">後排靜巷面</span>
         </h2>
-        <span class="text-xs text-slate-400">地號 69 ~ 63 • 土地面積約 82.58 坪 • 共 35 位所有權人份數</span>
+        <span class="text-xs text-slate-400 group-hover:text-slate-200">地號 69 ~ 63 • 約 82.58 坪（點擊收合）</span>
       </div>
 
-      <div class="overflow-x-auto">
+      <div id="secAreaBBody" class="overflow-x-auto">
         <table id="tableAreaB" class="w-full border-collapse border border-slate-300 text-center shadow-xs bg-white rounded-xl overflow-hidden">
 <thead><tr class="bg-slate-100 text-slate-700 font-bold"><th class="p-2.5 border border-slate-300 w-14 bg-slate-200 text-[13px] font-black">樓層</th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">2弄14號<br><span class="text-[11px] text-slate-500 font-normal">69地號(12.55坪)</span></th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">2弄12號<br><span class="text-[11px] text-slate-500 font-normal">68地號(11.80坪)</span></th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">2弄10號<br><span class="text-[11px] text-slate-500 font-normal">67地號(11.50坪)</span></th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">2弄8號<br><span class="text-[11px] text-slate-500 font-normal">66地號(11.19坪)</span></th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">2弄6號<br><span class="text-[11px] text-slate-500 font-normal">65地號(10.81坪)</span></th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">2弄4號<br><span class="text-[11px] text-slate-500 font-normal">64地號(10.66坪)</span></th><th class="p-2.5 border border-slate-300 text-[13px] font-black text-slate-800">2弄2號<br><span class="text-[11px] text-slate-500 font-normal">63地號(14.07坪)</span></th></tr></thead><tbody><tr><td class="p-2 border border-slate-300 font-black text-[13px] bg-slate-100 text-slate-800">4F</td><td class="p-2 border border-slate-300 cell-default cursor-pointer hover:shadow-md hover:ring-2 hover:ring-indigo-400 transition-all select-none align-middle" data-surname="謝" onclick="handleUnitClick('2弄14號', '4F')" title="點擊選擇 2弄14號 4F 拜訪結果">
           <div class="font-black text-[12px] leading-tight whitespace-nowrap text-center">
@@ -1055,43 +1048,46 @@
 
     </div>
 
-    <!-- 第三大區：兩條道路用地區塊 -->
+    <!-- 第三大區：兩條道路用地區塊（可折疊，預設收合減少視覺複雜度） -->
     <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4" id="areaCRoadSection">
-      <div class="flex items-center justify-between border-b pb-2 flex-wrap gap-2">
+      <div class="flex items-center justify-between border-b border-slate-700/80 pb-2 flex-wrap gap-2 cursor-pointer select-none group" onclick="toggleCollapsibleSection('secAreaCBody', 'chevAreaC')">
         <h2 class="text-base font-black text-slate-900 flex items-center gap-2">
+          <span id="chevAreaC" class="inline-block transition-transform duration-200 text-amber-400 text-sm">▶</span>
           <span>🛣️ 區域 C：兩條道路用地（44-1、46-1 地號 ＆ 50-1～52 地號）</span>
-          <span class="text-xs font-bold text-amber-300 bg-amber-950/80 px-2 py-0.5 rounded border border-amber-700">道路用地清冊（不計入68戶建物分母）</span>
+          <span class="text-xs font-bold text-amber-300 bg-amber-950/80 px-2 py-0.5 rounded border border-amber-700">含 11 位雙重持分地主總覽</span>
         </h2>
-        <span class="text-xs text-slate-400">來源：土地、建物清冊_北投區振興段三小段44-1地號等.xlsx</span>
+        <span class="text-xs text-slate-400 group-hover:text-slate-200">點擊展開／收合道路用地明細</span>
       </div>
-      <div id="areaCRoadContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      <div id="secAreaCBody" class="hidden">
+        <div id="areaCRoadContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
     </div>
 
-    <!-- 全區現場拜訪與意見回報清冊 (取代原先未實作的大數據區塊) -->
+    <!-- 全區現場拜訪與意見回報清冊（可折疊，預設收合） -->
     <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4" id="visitRecordsSection">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/80 pb-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/80 pb-3 cursor-pointer select-none group" onclick="toggleCollapsibleSection('secVisitLogsBody', 'chevVisitLogs')">
         <div>
           <div class="flex items-center gap-2">
-            
             <h2 class="text-base font-black text-slate-100 flex items-center gap-2">
+              <span id="chevVisitLogs" class="inline-block transition-transform duration-200 text-indigo-400 text-sm">▶</span>
               <span>📜 現場拜訪與洽談紀錄清冊</span>
               <span class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-indigo-950 text-indigo-300 border border-indigo-700" id="allVisitLogsCountBadge">共 0 筆</span>
             </h2>
           </div>
-          <p class="text-xs text-slate-400 mt-1">
-            即時彙整全區 68 戶（85 位所有權人）所有現場訪談時間、訪談同仁、意向表態與洽談備註
+          <p class="text-xs text-slate-400 mt-1 pl-5">
+            點擊展開／收合全區 68 戶現場訪談時間、訪談同仁與洽談備註
           </p>
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
-          <button type="button" onclick="exportVisitLogsCSV()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center gap-1.5 shadow-xs border border-slate-700 active:scale-95 cursor-pointer">
+          <button type="button" onclick="event.stopPropagation(); exportVisitLogsCSV()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center gap-1.5 shadow-xs border border-slate-700 active:scale-95 cursor-pointer">
             <span>📥</span> 匯出拜訪紀錄清冊 (CSV)
           </button>
         </div>
       </div>
 
       <!-- 拜訪紀錄表格 -->
-      <div class="overflow-x-auto border border-slate-700 rounded-xl">
+      <div id="secVisitLogsBody" class="hidden overflow-x-auto border border-slate-700 rounded-xl">
         <table class="w-full text-left text-xs border-collapse min-w-[760px]" id="allVisitLogsTable">
           <thead>
             <tr class="bg-slate-800 text-slate-300 font-bold border-b border-slate-700">
@@ -2054,6 +2050,66 @@
 
     </div>
   </div>
+
+    <!-- ======================================================== -->
+  <!-- 側欄：同姓氏家族關聯與居住地篩選抽屜 (右緣滑出，不佔主畫面空間) -->
+  <!-- ======================================================== -->
+  <button type="button" onclick="toggleFilterSidebar()" id="floatingSidebarTab" class="fixed right-0 top-1/2 -translate-y-1/2 z-40 bg-slate-900/95 hover:bg-indigo-900 text-sky-300 border border-r-0 border-sky-500/70 rounded-l-2xl px-2.5 py-4 shadow-2xl flex flex-col items-center gap-1.5 transition cursor-pointer no-print" title="開啟家族與條件篩選側欄">
+    <span class="text-base">👥</span>
+    <span class="text-[11px] font-black tracking-widest" style="writing-mode: vertical-rl;">篩選標記</span>
+  </button>
+
+  <div id="filterSidebarBackdrop" onclick="closeFilterSidebar()" class="fixed inset-0 bg-slate-950/50 backdrop-blur-[1px] z-40 hidden no-print"></div>
+
+  <aside id="filterSidebarDrawer" class="fixed top-0 right-0 h-full w-80 sm:w-96 bg-slate-900/98 border-l border-slate-700 shadow-2xl z-50 transform translate-x-full transition-transform duration-200 flex flex-col no-print">
+    <div class="p-4 border-b border-slate-800 bg-slate-950 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">👥</span>
+        <div>
+          <h3 class="text-sm font-black text-white">家族與條件篩選側欄</h3>
+          <p class="text-[10px] text-slate-400">點選後即時高亮 A／B／C 全區對應屋主</p>
+        </div>
+      </div>
+      <button type="button" onclick="closeFilterSidebar()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-sm transition cursor-pointer">✕</button>
+    </div>
+
+    <div class="p-4 space-y-5 overflow-y-auto flex-1">
+      <!-- 1. 關鍵條件與居住地篩選 -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black text-amber-300">⭐ 關鍵條件與居住地篩選</span>
+          <button type="button" onclick="clearSurnameFilter()" class="text-[11px] text-indigo-400 hover:text-indigo-300 font-bold underline cursor-pointer">清除篩選</button>
+        </div>
+        <button type="button" id="btnDualRoadFilter" onclick="toggleDualRoadFilter()" class="w-full px-3 py-2 rounded-xl bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/70 text-xs font-black transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer">
+          <span>🛣️</span> 雙重持分（建物＋道路）11人
+        </button>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" id="btnResOnsite" onclick="toggleResZoneFilter('onsite')" class="w-full px-3 py-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-900 text-emerald-300 border border-emerald-600/60 text-xs font-black transition flex items-center justify-between shadow-xs cursor-pointer">
+            <span>🏠 住基地內（同社區）</span><span>53 筆</span>
+          </button>
+          <button type="button" id="btnResNearby" onclick="toggleResZoneFilter('nearby')" class="w-full px-3 py-2 rounded-xl bg-sky-950/70 hover:bg-sky-900 text-sky-300 border border-sky-600/60 text-xs font-black transition flex items-center justify-between shadow-xs cursor-pointer">
+            <span>🚗 基地外（北投／士林區）</span><span>18 筆</span>
+          </button>
+          <button type="button" id="btnResFar" onclick="toggleResZoneFilter('far')" class="w-full px-3 py-2 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-600/60 text-xs font-black transition flex items-center justify-between shadow-xs cursor-pointer">
+            <span>📮 雙北他區／外縣市</span><span>15 筆</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. 同姓氏家族關聯標記 -->
+      <div class="space-y-2.5 border-t border-slate-800 pt-4">
+        <span class="text-xs font-black text-slate-200 block">👥 同姓氏家族關聯標記（17 個多戶姓氏）</span>
+        <div class="space-y-2" id="surnameFilterChips">
+          <!-- Populated by JS into clean 3-column grid -->
+        </div>
+      </div>
+    </div>
+
+    <div class="p-3 border-t border-slate-800 bg-slate-950 flex items-center justify-between gap-2">
+      <button type="button" onclick="clearSurnameFilter()" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition cursor-pointer">🔄 重設顯示全部</button>
+      <button type="button" onclick="closeFilterSidebar()" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black transition cursor-pointer">完成收合</button>
+    </div>
+  </aside>
 
   <!-- Global Toast Notification -->
   <div id="toastMessage" class="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl text-xs font-bold flex items-center gap-2.5 transform translate-y-20 opacity-0 transition-all duration-200 z-70">
@@ -3543,8 +3599,8 @@
       const btnDual = document.getElementById("btnDualRoadFilter");
       if (btnDual) {
         btnDual.className = dualRoadFilterActive
-          ? "px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 border border-amber-300 text-xs font-black transition flex items-center gap-1.5 shadow-md ring-2 ring-amber-300 cursor-pointer"
-          : "px-3 py-1.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/70 text-xs font-black transition flex items-center gap-1.5 shadow-xs cursor-pointer";
+          ? "w-full px-3 py-2 rounded-xl bg-amber-500 text-slate-950 border border-amber-300 text-xs font-black transition flex items-center justify-center gap-1.5 shadow-md ring-2 ring-amber-300 cursor-pointer"
+          : "w-full px-3 py-2 rounded-xl bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/70 text-xs font-black transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer";
       }
       const map = {
         "onsite": { id: "btnResOnsite", on: "bg-emerald-500 text-slate-950 border-emerald-300 ring-2 ring-emerald-300", off: "bg-emerald-950/70 hover:bg-emerald-900 text-emerald-300 border-emerald-600/60" },
@@ -3554,7 +3610,7 @@
       Object.entries(map).forEach(([k, cfg]) => {
         const el = document.getElementById(cfg.id);
         if (!el) return;
-        el.className = "px-2.5 py-1.5 rounded-xl border text-xs font-black transition flex items-center gap-1 shadow-xs cursor-pointer " + (activeResZoneFilter === k ? cfg.on : cfg.off);
+        el.className = "w-full px-3 py-2 rounded-xl border text-xs font-black transition flex items-center justify-between shadow-xs cursor-pointer " + (activeResZoneFilter === k ? cfg.on : cfg.off);
       });
     }
     const AREA_C_ROAD_DATA = [{"group_name": "道路用地一（44-1、46-1 地號）", "desc": "合計面積 30 m²（約 9.08 坪）", "parcels": [{"parcel": "44-1地號", "area": "26 m² (7.87坪)", "owners": [{"name": "林春雄", "share": "1/42", "ping": "0.19坪", "domicile_addr": "台北市北投區振華里23鄰懷德街78巷3號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林義士", "share": "1/9", "ping": "0.87坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷4號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林虹妤", "share": "1/36", "ping": "0.22坪", "domicile_addr": "新北市土城區延吉里4鄰延吉街47巷6號", "res_zone": "greater_taipei", "res_short": "📍土城"}, {"name": "林文琪", "share": "1/36", "ping": "0.22坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷6號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林頎書", "share": "1/36", "ping": "0.22坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷6號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林楊美春", "share": "1/36", "ping": "0.22坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷6號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "中華民國(財政部國有財產署)", "share": "3/48", "ping": "0.49坪", "domicile_addr": "台北市中正區愛國西路2號", "res_zone": "greater_taipei", "res_short": "📍中正"}, {"name": "林宴夙", "share": "1/6", "ping": "1.31坪", "domicile_addr": "台北市士林區天玉里8鄰天母西路5巷3號2樓", "res_zone": "nearby", "res_short": "📍士林"}, {"name": "臺北市(臺北市政府工務局新建工程處)", "share": "1/48", "ping": "0.16坪", "domicile_addr": "台北市信義區市府路1號4樓南區", "res_zone": "greater_taipei", "res_short": "📍信義"}, {"name": "林石美英", "share": "1/9", "ping": "0.87坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段46之1號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏隆潭", "share": "1/60", "ping": "0.13坪", "domicile_addr": "台北市北投區石牌里3鄰明德路51號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏隆德", "share": "1/120", "ping": "0.07坪", "domicile_addr": "台北市北投區石牌里3鄰明德路51號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏曉苓", "share": "1/120", "ping": "0.07坪", "domicile_addr": "新北市八里區詢塘里10鄰中山路二段406巷13號", "res_zone": "greater_taipei", "res_short": "📍八里"}, {"name": "魏寶蓮", "share": "1/120", "ping": "0.07坪", "domicile_addr": "新北市三重區維德里4鄰三和路三段139巷3號5樓", "res_zone": "greater_taipei", "res_short": "📍三重"}, {"name": "魏廷宇", "share": "1/96", "ping": "0.08坪", "domicile_addr": "台北市北投區石牌里3鄰致遠一路一段12號4樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏廷光", "share": "1/96", "ping": "0.08坪", "domicile_addr": "台北市北投區石牌里3鄰致遠一路一段8號3樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏士翔", "share": "1/96", "ping": "0.08坪", "domicile_addr": "台北市北投區石牌里3鄰致遠一路一段8號2樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏浩宇", "share": "1/96", "ping": "0.08坪", "domicile_addr": "宜蘭縣羅東鎮維揚里9鄰西寧路85號", "res_zone": "other_county", "res_short": "📮宜蘭"}, {"name": "楊惟超", "share": "13/42", "ping": "2.43坪", "domicile_addr": "台北市士林區天玉里8鄰天母西路5巷3號7樓", "res_zone": "nearby", "res_short": "📍士林"}]}, {"parcel": "46-1地號", "area": "4 m² (1.21坪)", "owners": [{"name": "林春雄", "share": "1/42", "ping": "0.03坪", "domicile_addr": "台北市北投區振華里23鄰懷德街78巷3號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林義士", "share": "1/9", "ping": "0.13坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷4號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林虹妤", "share": "1/36", "ping": "0.03坪", "domicile_addr": "新北市土城區延吉里4鄰延吉街47巷6號", "res_zone": "greater_taipei", "res_short": "📍土城"}, {"name": "林文琪", "share": "1/36", "ping": "0.03坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷6號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林頎書", "share": "1/36", "ping": "0.03坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷6號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林楊美春", "share": "1/36", "ping": "0.03坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷6號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏隆億", "share": "1/72", "ping": "0.02坪", "domicile_addr": "台北市北投區永和里2鄰行義路23巷2號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏隆坤", "share": "1/72", "ping": "0.02坪", "domicile_addr": "台北市北投區文林里19鄰建民路36巷5號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏隆傳", "share": "1/72", "ping": "0.02坪", "domicile_addr": "台北市北投區文林里19鄰建民路36巷5號2樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林宴夙", "share": "1/6", "ping": "0.20坪", "domicile_addr": "台北市士林區天玉里8鄰天母西路5巷3號2樓", "res_zone": "nearby", "res_short": "📍士林"}, {"name": "中華民國(財政部國有財產署)", "share": "1/48", "ping": "0.03坪", "domicile_addr": "台北市中正區愛國西路2號", "res_zone": "greater_taipei", "res_short": "📍中正"}, {"name": "臺北市(臺北市政府工務局新建工程處)", "share": "1/48", "ping": "0.03坪", "domicile_addr": "台北市信義區市府路1號4樓南區", "res_zone": "greater_taipei", "res_short": "📍信義"}, {"name": "林石美英", "share": "1/9", "ping": "0.13坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段46之1號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏隆潭", "share": "1/60", "ping": "0.02坪", "domicile_addr": "台北市北投區石牌里3鄰明德路51號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏隆德", "share": "1/120", "ping": "0.01坪", "domicile_addr": "台北市北投區石牌里3鄰明德路51號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏曉苓", "share": "1/120", "ping": "0.01坪", "domicile_addr": "新北市八里區詢塘里10鄰中山路二段406巷13號", "res_zone": "greater_taipei", "res_short": "📍八里"}, {"name": "魏寶蓮", "share": "1/120", "ping": "0.01坪", "domicile_addr": "新北市三重區維德里4鄰三和路三段139巷3號5樓", "res_zone": "greater_taipei", "res_short": "📍三重"}, {"name": "魏廷宇", "share": "1/96", "ping": "0.01坪", "domicile_addr": "台北市北投區石牌里3鄰致遠一路一段12號4樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏廷光", "share": "1/96", "ping": "0.01坪", "domicile_addr": "台北市北投區石牌里3鄰致遠一路一段8號3樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏士翔", "share": "1/96", "ping": "0.01坪", "domicile_addr": "台北市北投區石牌里3鄰致遠一路一段8號2樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏浩宇", "share": "1/96", "ping": "0.01坪", "domicile_addr": "宜蘭縣羅東鎮維揚里9鄰西寧路85號", "res_zone": "other_county", "res_short": "📮宜蘭"}, {"name": "楊惟超", "share": "13/42", "ping": "0.37坪", "domicile_addr": "台北市士林區天玉里8鄰天母西路5巷3號7樓", "res_zone": "nearby", "res_short": "📍士林"}]}]}, {"group_name": "道路用地二（50-1、50-2、51-1、51-2、52 地號）", "desc": "合計面積 535 m²（約 161.84 坪）", "parcels": [{"parcel": "50-1地號", "area": "76 m² (22.99坪)", "owners": [{"name": "中國房屋開發股份有限公司", "share": "1/1", "ping": "22.99坪", "domicile_addr": "台北市大同區華陰街91號4樓之1", "res_zone": "greater_taipei", "res_short": "📍大同"}]}, {"parcel": "50-2地號", "area": "37 m² (11.19坪)", "owners": [{"name": "中國房屋開發股份有限公司", "share": "1/1", "ping": "11.19坪", "domicile_addr": "台北市大同區華陰街91號4樓之1", "res_zone": "greater_taipei", "res_short": "📍大同"}]}, {"parcel": "51-1地號", "area": "163 m² (49.31坪)", "owners": [{"name": "蕭文藤", "share": "533/7330", "ping": "3.59坪", "domicile_addr": "台北市北投區裕民里16鄰懷德街41號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "柳金福", "share": "66/1466", "ping": "2.22坪", "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄12號", "res_zone": "onsite", "res_short": ""}, {"name": "柳元生", "share": "66/1466", "ping": "2.22坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "蕭憲三", "share": "202/1466", "ping": "6.79坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號3樓", "res_zone": "onsite", "res_short": ""}, {"name": "胡清美", "share": "1599/7330", "ping": "10.76坪", "domicile_addr": "台北市士林區德行里1鄰福國路15巷31號3樓", "res_zone": "nearby", "res_short": "📍士林"}, {"name": "黃寶珍", "share": "66/1466", "ping": "2.22坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號", "res_zone": "onsite", "res_short": ""}, {"name": "林鄭德子", "share": "266/1466", "ping": "8.95坪", "domicile_addr": "台北市北投區振華里12鄰明德路223號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "何旭峰", "share": "89/1466", "ping": "2.99坪", "domicile_addr": "台北市北投區振華里12鄰明德路221號4樓", "res_zone": "onsite", "res_short": ""}, {"name": "何旭彬", "share": "89/1466", "ping": "2.99坪", "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄2號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "周美玲", "share": "89/1466", "ping": "2.99坪", "domicile_addr": "台北市北投區振華里12鄰明德路221號", "res_zone": "onsite", "res_short": ""}, {"name": "蕭詠融", "share": "533/21990", "ping": "1.20坪", "domicile_addr": "台北市北投區裕民里16鄰懷德街43號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "蕭淑芬", "share": "533/21990", "ping": "1.20坪", "domicile_addr": "新北市淡水區文化里14鄰新民街19巷8號5樓", "res_zone": "greater_taipei", "res_short": "📍淡水"}, {"name": "蕭淑華", "share": "533/21990", "ping": "1.20坪", "domicile_addr": "台北市北投區裕民里16鄰懷德街43號", "res_zone": "nearby", "res_short": "📍北投"}]}, {"parcel": "51-2地號", "area": "130 m² (39.33坪)", "owners": [{"name": "蕭文藤", "share": "533/7330", "ping": "2.86坪", "domicile_addr": "台北市北投區裕民里16鄰懷德街41號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "柳金福", "share": "66/1466", "ping": "1.77坪", "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄12號", "res_zone": "onsite", "res_short": ""}, {"name": "柳元生", "share": "66/1466", "ping": "1.77坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "蕭憲三", "share": "202/1466", "ping": "5.42坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號3樓", "res_zone": "onsite", "res_short": ""}, {"name": "胡清美", "share": "1599/7330", "ping": "8.58坪", "domicile_addr": "台北市士林區德行里1鄰福國路15巷31號3樓", "res_zone": "nearby", "res_short": "📍士林"}, {"name": "黃寶珍", "share": "66/1466", "ping": "1.77坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號", "res_zone": "onsite", "res_short": ""}, {"name": "林鄭德子", "share": "266/1466", "ping": "7.14坪", "domicile_addr": "台北市北投區振華里12鄰明德路223號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "何旭峰", "share": "89/1466", "ping": "2.39坪", "domicile_addr": "台北市北投區振華里12鄰明德路221號4樓", "res_zone": "onsite", "res_short": ""}, {"name": "何旭彬", "share": "89/1466", "ping": "2.39坪", "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄2號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "何睿哲", "share": "89/2932", "ping": "1.19坪", "domicile_addr": "台北市北投區裕民里4鄰明德路201號5樓之5", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "何宜蕙", "share": "89/2932", "ping": "1.19坪", "domicile_addr": "台北市北投區振華里20鄰明德路215巷7號3樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "蕭淑芬", "share": "533/21990", "ping": "0.95坪", "domicile_addr": "新北市淡水區文化里14鄰新民街19巷8號5樓", "res_zone": "greater_taipei", "res_short": "📍淡水"}, {"name": "蕭淑華", "share": "533/21990", "ping": "0.95坪", "domicile_addr": "台北市北投區裕民里16鄰懷德街43號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "蕭鈺霖", "share": "1066/43980", "ping": "0.95坪", "domicile_addr": "新北市林口區仁愛里17鄰文化二路一段376巷3號10樓之2", "res_zone": "greater_taipei", "res_short": "📍林口"}]}, {"parcel": "52地號", "area": "129 m² (39.02坪)", "owners": [{"name": "柳金福", "share": "66/1466", "ping": "1.76坪", "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄12號", "res_zone": "onsite", "res_short": ""}, {"name": "柳元生", "share": "66/1466", "ping": "1.76坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "蕭憲三", "share": "202/1466", "ping": "5.38坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號3樓", "res_zone": "onsite", "res_short": ""}, {"name": "胡清美", "share": "1599/7330", "ping": "8.51坪", "domicile_addr": "台北市士林區德行里1鄰福國路15巷31號3樓", "res_zone": "nearby", "res_short": "📍士林"}, {"name": "黃寶珍", "share": "66/1466", "ping": "1.76坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號", "res_zone": "onsite", "res_short": ""}, {"name": "林鄭德子", "share": "266/1466", "ping": "7.08坪", "domicile_addr": "台北市北投區振華里12鄰明德路223號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "何旭峰", "share": "89/1466", "ping": "2.37坪", "domicile_addr": "台北市北投區振華里12鄰明德路221號4樓", "res_zone": "onsite", "res_short": ""}, {"name": "何旭彬", "share": "89/1466", "ping": "2.37坪", "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄2號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "何睿哲", "share": "89/2932", "ping": "1.18坪", "domicile_addr": "台北市北投區裕民里4鄰明德路201號5樓之5", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "何宜蕙", "share": "89/2932", "ping": "1.18坪", "domicile_addr": "台北市北投區振華里20鄰明德路215巷7號3樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "蕭淑芬", "share": "533/21990", "ping": "0.95坪", "domicile_addr": "新北市淡水區文化里14鄰新民街19巷8號5樓", "res_zone": "greater_taipei", "res_short": "📍淡水"}, {"name": "蕭淑華", "share": "533/21990", "ping": "0.95坪", "domicile_addr": "台北市北投區裕民里16鄰懷德街43號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "張芳倍", "share": "533/7330", "ping": "2.84坪", "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄14號3樓", "res_zone": "onsite", "res_short": ""}, {"name": "蕭鈺霖", "share": "533/21990", "ping": "0.95坪", "domicile_addr": "新北市林口區仁愛里17鄰文化二路一段376巷3號10樓之2", "res_zone": "greater_taipei", "res_short": "📍林口"}]}]}];
@@ -3663,40 +3719,30 @@
       const container = document.getElementById('surnameFilterChips');
       if (!container) return;
 
-      const rows = [
-        ['林', '蕭', '張', '陳', '吳', '柳'],
-        ['江', '余', '李', '周', '朱', '呂'],
-        ['簡', '何', '黃', '王', '戴']
-      ];
-
-      let html = '';
-      rows.forEach((rowList, rowIdx) => {
-        html += `<div class="grid grid-cols-6 gap-1.5 sm:gap-2.5">`;
-        rowList.forEach(s => {
-          const cfg = SURNAME_CONFIG[s];
-          const isActive = currentActiveSurnameFilter === s;
-          const activeRing = isActive
-            ? 'ring-2 ring-sky-400 bg-slate-800 border-sky-400 shadow-md scale-[1.02]'
-            : 'bg-slate-900/90 hover:bg-slate-800 border-slate-700 hover:border-slate-500';
-          html += `
-            <button type="button" onclick="toggleSurnameFilter('${s}')" class="py-2.5 px-1 sm:py-3 sm:px-2 rounded-xl border shadow-xs transition flex items-center justify-center text-center active:scale-95 cursor-pointer ${activeRing}" title="高亮標記 ${s}姓家族 (${cfg.count}戶)">
-              <span class="${cfg.textClass} font-black text-sm sm:text-base whitespace-nowrap leading-none">${s} ${cfg.count}戶</span>
-            </button>
-          `;
-        });
-        if (rowIdx === 2) {
-          const isAllActive = !currentActiveSurnameFilter;
-          const allRing = isAllActive
-            ? 'ring-2 ring-indigo-400/80 bg-slate-800 border-indigo-400 shadow-md'
-            : 'bg-slate-900/60 hover:bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500';
-          html += `
-            <button type="button" onclick="clearSurnameFilter()" class="py-2.5 px-1 sm:py-3 sm:px-2 rounded-xl border shadow-xs transition flex items-center justify-center text-center active:scale-95 cursor-pointer ${allRing}" title="清除篩選，顯示全區">
-              <span class="text-indigo-300 font-black text-sm sm:text-base whitespace-nowrap leading-none">🔄 全部</span>
-            </button>
-          `;
-        }
-        html += `</div>`;
+      const allSurnames = ['林', '蕭', '張', '陳', '吳', '柳', '江', '余', '李', '周', '朱', '呂', '簡', '何', '黃', '王', '戴'];
+      let html = `<div class="grid grid-cols-3 gap-2">`;
+      allSurnames.forEach(s => {
+        const cfg = SURNAME_CONFIG[s];
+        const isActive = currentActiveSurnameFilter === s;
+        const activeRing = isActive
+          ? 'ring-2 ring-sky-400 bg-slate-800 border-sky-400 shadow-md scale-[1.02]'
+          : 'bg-slate-950/90 hover:bg-slate-800 border-slate-700 hover:border-slate-500';
+        html += `
+          <button type="button" onclick="toggleSurnameFilter('${s}')" class="py-2.5 px-1.5 rounded-xl border shadow-xs transition flex items-center justify-center text-center active:scale-95 cursor-pointer ${activeRing}" title="高亮標記 ${s}姓家族 (${cfg.count}戶)">
+            <span class="${cfg.textClass} font-black text-xs sm:text-sm whitespace-nowrap leading-none">${s} ${cfg.count}戶</span>
+          </button>
+        `;
       });
+      const isAllActive = !currentActiveSurnameFilter && !dualRoadFilterActive && !activeResZoneFilter;
+      const allRing = isAllActive
+        ? 'ring-2 ring-indigo-400/80 bg-slate-800 border-indigo-400 shadow-md'
+        : 'bg-slate-950/60 hover:bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500';
+      html += `
+        <button type="button" onclick="clearSurnameFilter()" class="py-2.5 px-1.5 rounded-xl border shadow-xs transition flex items-center justify-center text-center active:scale-95 cursor-pointer ${allRing}" title="清除篩選，顯示全區">
+          <span class="text-indigo-300 font-black text-xs sm:text-sm whitespace-nowrap leading-none">🔄 全部</span>
+        </button>
+      `;
+      html += `</div>`;
       container.innerHTML = html;
     }
 
@@ -3733,7 +3779,77 @@
       applySurnameHighlight();
     }
 
+    
+    // ========================================================
+    // 側欄開關 & 各區塊折疊控制
+    // ========================================================
+    function toggleFilterSidebar() {
+      const drawer = document.getElementById('filterSidebarDrawer');
+      const backdrop = document.getElementById('filterSidebarBackdrop');
+      if (!drawer) return;
+      const isClosed = drawer.classList.contains('translate-x-full');
+      if (isClosed) {
+        drawer.classList.remove('translate-x-full');
+        if (backdrop) backdrop.classList.remove('hidden');
+      } else {
+        closeFilterSidebar();
+      }
+    }
+
+    function closeFilterSidebar() {
+      const drawer = document.getElementById('filterSidebarDrawer');
+      const backdrop = document.getElementById('filterSidebarBackdrop');
+      if (drawer) drawer.classList.add('translate-x-full');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    function toggleCollapsibleSection(bodyId, chevronId) {
+      const body = document.getElementById(bodyId);
+      const chev = document.getElementById(chevronId);
+      if (!body) return;
+      const willHide = !body.classList.contains('hidden');
+      body.classList.toggle('hidden', willHide);
+      if (chev) chev.textContent = willHide ? '▶' : '▼';
+    }
+
+    function toggleAllSections(expandAll) {
+      const pairs = [
+        ['secStatsBody', 'chevStats'],
+        ['secAreaABody', 'chevAreaA'],
+        ['secAreaBBody', 'chevAreaB'],
+        ['secAreaCBody', 'chevAreaC'],
+        ['secVisitLogsBody', 'chevVisitLogs']
+      ];
+      pairs.forEach(([bId, cId]) => {
+        const body = document.getElementById(bId);
+        const chev = document.getElementById(cId);
+        if (body) body.classList.toggle('hidden', !expandAll);
+        if (chev) chev.textContent = expandAll ? '▼' : '▶';
+      });
+    }
+
+    function updateActiveFilterStatusPill() {
+      const pill = document.getElementById('activeFilterStatusPill');
+      const txt = document.getElementById('activeFilterStatusText');
+      if (!pill || !txt) return;
+      let label = '';
+      if (dualRoadFilterActive) label = '🛣️ 篩選中：雙重持分(11人)';
+      else if (activeResZoneFilter === 'onsite') label = '🏠 篩選中：基地內';
+      else if (activeResZoneFilter === 'nearby') label = '🚗 篩選中：北投/士林';
+      else if (activeResZoneFilter === 'far') label = '📮 篩選中：他區/外縣市';
+      else if (currentActiveSurnameFilter) label = `👥 篩選中：${currentActiveSurnameFilter}氏家族`;
+      if (label) {
+        txt.textContent = label;
+        pill.classList.remove('hidden');
+        pill.classList.add('inline-flex');
+      } else {
+        pill.classList.add('hidden');
+        pill.classList.remove('inline-flex');
+      }
+    }
+
     function applySurnameHighlight() {
+      updateActiveFilterStatusPill();
       const els = document.querySelectorAll('[data-surname]');
       els.forEach(el => {
         const s = el.getAttribute('data-surname');
