@@ -373,6 +373,9 @@
           <button type="button" id="btnDualRoadFilter" onclick="toggleDualRoadFilter()" class="px-3 py-1.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/70 text-xs font-black transition flex items-center gap-1.5 shadow-xs cursor-pointer" title="高亮顯示同時持有建物與道路用地的 11 位關鍵地主">
             <span>🛣️</span> 雙重持分（建物＋道路）11人
           </button>
+          <button type="button" id="btnResOnsite" onclick="toggleResZoneFilter('onsite')" class="px-2.5 py-1.5 rounded-xl bg-emerald-950/70 hover:bg-emerald-900 text-emerald-300 border border-emerald-600/60 text-xs font-black transition flex items-center gap-1 shadow-xs cursor-pointer" title="高亮顯示住址在基地內的屋主">🏠 基地內(53)</button>
+          <button type="button" id="btnResNearby" onclick="toggleResZoneFilter('nearby')" class="px-2.5 py-1.5 rounded-xl bg-sky-950/70 hover:bg-sky-900 text-sky-300 border border-sky-600/60 text-xs font-black transition flex items-center gap-1 shadow-xs cursor-pointer" title="高亮顯示住基地外、但位於北投區或士林區的屋主">🚗 北投/士林(18)</button>
+          <button type="button" id="btnResFar" onclick="toggleResZoneFilter('far')" class="px-2.5 py-1.5 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-600/60 text-xs font-black transition flex items-center gap-1 shadow-xs cursor-pointer" title="高亮顯示住大台北其他區或外縣市的屋主">📮 他區/外縣市(15)</button>
           <button type="button" onclick="clearSurnameFilter()" class="text-xs text-indigo-400 hover:text-indigo-300 font-bold underline cursor-pointer">
             清除篩選 (顯示全部)
           </button>
@@ -1761,7 +1764,13 @@
               <span class="text-sm font-black text-slate-900" id="vlOwnerName">--</span>
               <span class="text-xs text-slate-500 font-mono" id="vlIdCode">--</span>
             </div>
-            <div class="text-[11px] text-slate-500 mt-0.5" id="vlAddress">--</div>
+            <div class="text-[11px] text-slate-400 mt-0.5" id="vlAddress">--</div>
+            <div class="text-[11px] text-sky-300 mt-1 hidden flex flex-wrap items-center gap-1.5" id="vlDomicileRow">
+              <span class="font-bold text-slate-400">戶籍住址：</span>
+              <span id="vlDomicileText" class="text-slate-200 font-medium"></span>
+              <a id="vlDomicileMapLink" href="#" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-sky-900/80 hover:bg-sky-800 text-sky-200 border border-sky-600/60 text-[10px] font-bold transition">🗺️ Google 地圖</a>
+              <button type="button" id="vlDomicileCopyBtn" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-[10px] font-bold transition">📋 複製</button>
+            </div>
           </div>
           <div class="text-right">
             <span class="text-[10px] text-slate-400 block font-bold">目前意向</span>
@@ -2075,7 +2084,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "蕭恒哲"
+          "full_name": "蕭恒哲",
+          "domicile_addr": "台北市北投區豐年里2鄰大業路525巷6弄32號",
+          "res_zone": "nearby",
+          "res_short": "📍北投"
         },
         {
           "name": "蕭",
@@ -2086,7 +2098,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "蕭麗茹"
+          "full_name": "蕭麗茹",
+          "domicile_addr": "台北市北投區振華里12鄰明德路217號4樓",
+          "res_zone": "onsite",
+          "res_short": ""
         },
         {
           "name": "蕭",
@@ -2096,7 +2111,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "蕭麗玟"
+          "full_name": "蕭麗玟",
+          "domicile_addr": "台北市北投區振華里12鄰明德路217號4樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "3F": [
@@ -2108,7 +2126,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "林蕭清惠"
+          "full_name": "林蕭清惠",
+          "domicile_addr": "台北市北投區振華里23鄰懷德街78巷3號",
+          "res_zone": "nearby",
+          "res_short": "📍北投"
         }
       ],
       "2F": [
@@ -2120,7 +2141,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "周伶馨"
+          "full_name": "周伶馨",
+          "domicile_addr": "台北市北投區振華里12鄰明德路217號2樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "1F": [
@@ -2133,7 +2157,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "蕭憲三"
+          "full_name": "蕭憲三",
+          "domicile_addr": "台北市北投區振華里12鄰明德路225號3樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ]
     }
@@ -2154,7 +2181,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "余育其"
+          "full_name": "余育其",
+          "domicile_addr": "台北市北投區振華里12鄰明德路219號4樓",
+          "res_zone": "onsite",
+          "res_short": ""
         },
         {
           "name": "余",
@@ -2165,7 +2195,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "余綵捷"
+          "full_name": "余綵捷",
+          "domicile_addr": "雲林縣東勢鄉嘉隆村28鄰東榮路55號",
+          "res_zone": "other_county",
+          "res_short": "📮雲林"
         },
         {
           "name": "余",
@@ -2176,7 +2209,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "余立揚"
+          "full_name": "余立揚",
+          "domicile_addr": "雲林縣東勢鄉嘉隆村28鄰東榮路55號",
+          "res_zone": "other_county",
+          "res_short": "📮雲林"
         },
         {
           "name": "朱",
@@ -2187,7 +2223,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "朱芊伃"
+          "full_name": "朱芊伃",
+          "domicile_addr": "雲林縣東勢鄉嘉隆村28鄰東榮路55號",
+          "res_zone": "other_county",
+          "res_short": "📮雲林"
         }
       ],
       "3F": [
@@ -2200,7 +2239,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "余漢昌"
+          "full_name": "余漢昌",
+          "domicile_addr": "台北市北投區振華里12鄰明德路219號3樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "2F": [
@@ -2212,7 +2254,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "蔡秀美"
+          "full_name": "蔡秀美",
+          "domicile_addr": "台北市北投區振華里25鄰懷德街78巷19號5樓",
+          "res_zone": "nearby",
+          "res_short": "📍北投"
         }
       ],
       "1F": [
@@ -2224,7 +2269,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "黃鳳足"
+          "full_name": "黃鳳足",
+          "domicile_addr": "台北市北投區振華里21鄰懷德街48巷13之3號",
+          "res_zone": "nearby",
+          "res_short": "📍北投"
         }
       ]
     }
@@ -2244,7 +2292,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "何旭峰"
+          "full_name": "何旭峰",
+          "domicile_addr": "台北市北投區振華里12鄰明德路221號4樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "3F": [
@@ -2257,7 +2308,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "林文正"
+          "full_name": "林文正",
+          "domicile_addr": "台北市北投區振華里12鄰明德路221號3樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "2F": [
@@ -2270,7 +2324,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "詹少青"
+          "full_name": "詹少青",
+          "domicile_addr": "台北市北投區振華里12鄰明德路221號2樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "1F": [
@@ -2282,7 +2339,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "周美玲"
+          "full_name": "周美玲",
+          "domicile_addr": "台北市北投區振華里12鄰明德路221號",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ]
     }
@@ -2303,7 +2363,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "林凌祥"
+          "full_name": "林凌祥",
+          "domicile_addr": "台北市北投區振華里12鄰明德路223號4樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "3F": [
@@ -2316,7 +2379,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "林欣漾"
+          "full_name": "林欣漾",
+          "domicile_addr": "台北市北投區振華里12鄰明德路223號3樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "2F": [
@@ -2328,7 +2394,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "林俊賢"
+          "full_name": "林俊賢",
+          "domicile_addr": "台北市北投區榮華里3鄰建民路300巷8號",
+          "res_zone": "nearby",
+          "res_short": "📍北投"
         },
         {
           "name": "張",
@@ -2338,7 +2407,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "張素卿"
+          "full_name": "張素卿",
+          "domicile_addr": "台北市北投區振華里12鄰明德路233號2樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "1F": [
@@ -2350,7 +2422,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "林郭玉英"
+          "full_name": "林郭玉英",
+          "domicile_addr": "台北市北投區振華里20鄰明德路215巷7號",
+          "res_zone": "nearby",
+          "res_short": "📍北投"
         }
       ]
     }
@@ -2371,7 +2446,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "柳金福"
+          "full_name": "柳金福",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄12號",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "3F": [
@@ -2384,7 +2462,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "蕭憲三"
+          "full_name": "蕭憲三",
+          "domicile_addr": "台北市北投區振華里12鄰明德路225號3樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "2F": [
@@ -2397,7 +2478,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "柳元生"
+          "full_name": "柳元生",
+          "domicile_addr": "台北市北投區振華里12鄰明德路225號2樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "1F": [
@@ -2409,7 +2493,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "黃寶珍"
+          "full_name": "黃寶珍",
+          "domicile_addr": "台北市北投區振華里12鄰明德路225號",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ]
     }
@@ -2430,7 +2517,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "簡正聰"
+          "full_name": "簡正聰",
+          "domicile_addr": "台北市北投區振華里12鄰明德路227號4樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "3F": [
@@ -2442,7 +2532,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "簡正建"
+          "full_name": "簡正建",
+          "domicile_addr": "台北市北投區振華里12鄰明德路227號3樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "2F": [
@@ -2454,7 +2547,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "吳瓊媛"
+          "full_name": "吳瓊媛",
+          "domicile_addr": "台北市北投區振華里12鄰明德路227號2樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "1F": [
@@ -2466,7 +2562,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "周敏祥"
+          "full_name": "周敏祥",
+          "domicile_addr": "台北市士林區舊佳里10鄰中正路212巷9弄2號4樓",
+          "res_zone": "nearby",
+          "res_short": "📍士林"
         }
       ]
     }
@@ -2487,7 +2586,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "江娜娜"
+          "full_name": "江娜娜",
+          "domicile_addr": "台北市北投區振華里12鄰明德路229號4樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "3F": [
@@ -2500,7 +2602,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "彭冠勳"
+          "full_name": "彭冠勳",
+          "domicile_addr": "台北市北投區振華里12鄰明德路229號3樓",
+          "res_zone": "onsite",
+          "res_short": ""
         },
         {
           "name": "戴",
@@ -2510,7 +2615,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "戴秀如"
+          "full_name": "戴秀如",
+          "domicile_addr": "新北市三芝區埔頭里21鄰育英街24巷13號2樓",
+          "res_zone": "greater_taipei",
+          "res_short": "📍三芝"
         }
       ],
       "2F": [
@@ -2523,7 +2631,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "江錦章"
+          "full_name": "江錦章",
+          "domicile_addr": "台北市士林區天祿里12鄰中山北路六段728巷14號2樓之1",
+          "res_zone": "nearby",
+          "res_short": "📍士林"
         },
         {
           "name": "江",
@@ -2533,7 +2644,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "江錦輝"
+          "full_name": "江錦輝",
+          "domicile_addr": "宜蘭縣員山鄉尚德村10鄰八甲路1之9號",
+          "res_zone": "other_county",
+          "res_short": "📮宜蘭"
         }
       ],
       "1F": [
@@ -2545,7 +2659,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "江錦峰"
+          "full_name": "江錦峰",
+          "domicile_addr": "桃園市桃園區長美里1鄰中山路216巷12號",
+          "res_zone": "other_county",
+          "res_short": "📮桃園"
         },
         {
           "name": "江",
@@ -2555,7 +2672,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "江英男"
+          "full_name": "江英男",
+          "domicile_addr": "台北市北投區振華里12鄰明德路231號2樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ]
     }
@@ -2576,7 +2696,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "江俊廷"
+          "full_name": "江俊廷",
+          "domicile_addr": "新北市淡水區民生里32鄰民權路3巷12弄12號",
+          "res_zone": "greater_taipei",
+          "res_short": "📍淡水"
         },
         {
           "name": "江",
@@ -2586,7 +2709,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "江忠致"
+          "full_name": "江忠致",
+          "domicile_addr": "新北市淡水區民生里32鄰民權路3巷12弄12號3樓",
+          "res_zone": "greater_taipei",
+          "res_short": "📍淡水"
         }
       ],
       "3F": [
@@ -2598,7 +2724,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "方陳桂蘭"
+          "full_name": "方陳桂蘭",
+          "domicile_addr": "台北市士林區福樹里18鄰中正路五段387號",
+          "res_zone": "nearby",
+          "res_short": "📍士林"
         }
       ],
       "2F": [
@@ -2610,7 +2739,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "陳麗雪"
+          "full_name": "陳麗雪",
+          "domicile_addr": "台北市北投區榮華里12鄰明德路229號2樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "1F": [
@@ -2622,7 +2754,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "李也"
+          "full_name": "李也",
+          "domicile_addr": "台北市士林區富光里25鄰延平北路五段163巷35弄20號3樓",
+          "res_zone": "nearby",
+          "res_short": "📍士林"
         }
       ]
     }
@@ -2642,7 +2777,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "陳明信"
+          "full_name": "陳明信",
+          "domicile_addr": "台北市北投區振華里12鄰明德路233號4樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "3F": [
@@ -2655,7 +2793,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "陳志榕"
+          "full_name": "陳志榕",
+          "domicile_addr": "台北市北投區振華里12鄰明德路233號3樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "2F": [
@@ -2667,7 +2808,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "張素卿"
+          "full_name": "張素卿",
+          "domicile_addr": "台北市北投區振華里12鄰明德路233號2樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "1F": [
@@ -2679,7 +2823,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "高炳麟"
+          "full_name": "高炳麟",
+          "domicile_addr": "台北市北投區振華里12鄰明德路233號",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ]
     }
@@ -2699,7 +2846,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "張淑敏"
+          "full_name": "張淑敏",
+          "domicile_addr": "台北市北投區裕民里10鄰東陽街411巷16弄1號2樓",
+          "res_zone": "nearby",
+          "res_short": "📍北投"
         }
       ],
       "3F": [
@@ -2711,7 +2861,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "陳俊烜"
+          "full_name": "陳俊烜",
+          "domicile_addr": "台北市大同區國順里13鄰迪化街二段149巷6號",
+          "res_zone": "greater_taipei",
+          "res_short": "📍大同"
         }
       ],
       "2F": [
@@ -2723,7 +2876,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "藍上淵"
+          "full_name": "藍上淵",
+          "domicile_addr": "台北市北投區振華里28鄰明德路235號2樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "1F": [
@@ -2735,7 +2891,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "許峻瑋"
+          "full_name": "許峻瑋",
+          "domicile_addr": "台北市北投區振華里12鄰明德路235號",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ]
     }
@@ -2758,7 +2917,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "謝國雄"
+          "full_name": "謝國雄",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄14號4樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "3F": [
@@ -2770,7 +2932,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "張芳倍"
+          "full_name": "張芳倍",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄14號3樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "2F": [
@@ -2783,7 +2948,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "蕭詠融"
+          "full_name": "蕭詠融",
+          "domicile_addr": "台北市北投區裕民里16鄰懷德街43號",
+          "res_zone": "nearby",
+          "res_short": "📍北投"
         },
         {
           "name": "蕭",
@@ -2793,7 +2961,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "蕭淑芬"
+          "full_name": "蕭淑芬",
+          "domicile_addr": "新北市淡水區文化里14鄰新民街19巷8號5樓",
+          "res_zone": "greater_taipei",
+          "res_short": "📍淡水"
         },
         {
           "name": "蕭",
@@ -2803,7 +2974,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "蕭淑華"
+          "full_name": "蕭淑華",
+          "domicile_addr": "台北市北投區裕民里16鄰懷德街43號",
+          "res_zone": "nearby",
+          "res_short": "📍北投"
         },
         {
           "name": "王",
@@ -2813,7 +2987,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "王淑卿"
+          "full_name": "王淑卿",
+          "domicile_addr": "新北市林口區湖南里8鄰文化三路二段336號11樓",
+          "res_zone": "greater_taipei",
+          "res_short": "📍林口"
         }
       ],
       "1F": [
@@ -2825,7 +3002,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "康丁元"
+          "full_name": "康丁元",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄14號",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ]
     }
@@ -2846,7 +3026,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "李家明"
+          "full_name": "李家明",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄12號4樓",
+          "res_zone": "onsite",
+          "res_short": ""
         },
         {
           "name": "李",
@@ -2857,7 +3040,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "李家祥"
+          "full_name": "李家祥",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄12號4樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "3F": [
@@ -2870,7 +3056,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "柳元生"
+          "full_name": "柳元生",
+          "domicile_addr": "台北市北投區振華里12鄰明德路225號2樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "2F": [
@@ -2883,7 +3072,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "蕭憲三"
+          "full_name": "蕭憲三",
+          "domicile_addr": "台北市北投區振華里12鄰明德路225號3樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "1F": [
@@ -2896,7 +3088,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "柳金福"
+          "full_name": "柳金福",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄12號",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ]
     }
@@ -2917,7 +3112,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "葉枝昌(原馮)"
+          "full_name": "葉枝昌(原馮)",
+          "domicile_addr": "台北市北投區福興里6鄰承德路七段32巷3弄16號4樓",
+          "res_zone": "nearby",
+          "res_short": "📍北投"
         }
       ],
       "3F": [
@@ -2929,7 +3127,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "蘇迺文"
+          "full_name": "蘇迺文",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄10號3樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "2F": [
@@ -2942,7 +3143,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "林奇民"
+          "full_name": "林奇民",
+          "domicile_addr": "台北市北投區振華里23鄰懷德街78巷3號",
+          "res_zone": "nearby",
+          "res_short": "📍北投"
         }
       ],
       "1F": [
@@ -2955,7 +3159,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "林韋丞"
+          "full_name": "林韋丞",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄10號",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ]
     }
@@ -2975,7 +3182,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "陳柏璇"
+          "full_name": "陳柏璇",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄8號4樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "3F": [
@@ -2987,7 +3197,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "曹銘麟"
+          "full_name": "曹銘麟",
+          "domicile_addr": "台北市士林區三玉里21鄰忠誠路二段70巷14號",
+          "res_zone": "nearby",
+          "res_short": "📍士林"
         }
       ],
       "2F": [
@@ -2999,7 +3212,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "鄭美葉"
+          "full_name": "鄭美葉",
+          "domicile_addr": "台北市大安區建倫里21鄰敦化南路一段233巷23號6樓",
+          "res_zone": "greater_taipei",
+          "res_short": "📍大安"
         }
       ],
       "1F": [
@@ -3011,7 +3227,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "呂榮達"
+          "full_name": "呂榮達",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄8號",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ]
     }
@@ -3032,7 +3251,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "朱美雲"
+          "full_name": "朱美雲",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄4號4樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "3F": [
@@ -3045,7 +3267,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "張祐豪"
+          "full_name": "張祐豪",
+          "domicile_addr": "台北市北投區振華里28鄰明德路215巷2弄4號3樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "2F": [
@@ -3058,7 +3283,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "巫定洲"
+          "full_name": "巫定洲",
+          "domicile_addr": "台北市北投區榮華里4鄰明德路267巷8號2樓",
+          "res_zone": "nearby",
+          "res_short": "📍北投"
         }
       ],
       "1F": [
@@ -3070,7 +3298,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "羅千枝"
+          "full_name": "羅千枝",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄6號",
+          "res_zone": "onsite",
+          "res_short": ""
         },
         {
           "name": "邱",
@@ -3080,7 +3311,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "邱仕海"
+          "full_name": "邱仕海",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄6號",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ]
     }
@@ -3101,7 +3335,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "朱美雲"
+          "full_name": "朱美雲",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄4號4樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "3F": [
@@ -3114,7 +3351,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "張祐豪"
+          "full_name": "張祐豪",
+          "domicile_addr": "台北市北投區振華里28鄰明德路215巷2弄4號3樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "2F": [
@@ -3126,7 +3366,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "吳廣正"
+          "full_name": "吳廣正",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄4號2樓",
+          "res_zone": "onsite",
+          "res_short": ""
         },
         {
           "name": "吳",
@@ -3136,7 +3379,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "吳廣莉"
+          "full_name": "吳廣莉",
+          "domicile_addr": "台北市北投區裕民里23鄰裕民六路19號5樓",
+          "res_zone": "nearby",
+          "res_short": "📍北投"
         },
         {
           "name": "吳",
@@ -3147,7 +3393,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "吳玉平"
+          "full_name": "吳玉平",
+          "domicile_addr": "台北市中正區南福里2鄰羅斯福路二段48巷3號11樓",
+          "res_zone": "greater_taipei",
+          "res_short": "📍中正"
         },
         {
           "name": "吳",
@@ -3158,7 +3407,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "吳謝生妹"
+          "full_name": "吳謝生妹",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄4號2樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "1F": [
@@ -3171,7 +3423,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "戴靜華"
+          "full_name": "戴靜華",
+          "domicile_addr": "新北市板橋區青翠里11鄰民治街40之3號4樓",
+          "res_zone": "greater_taipei",
+          "res_short": "📍板橋"
         }
       ]
     }
@@ -3191,7 +3446,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "呂長益"
+          "full_name": "呂長益",
+          "domicile_addr": "台北市萬華區菜園里13鄰康定路74巷13之1號2樓",
+          "res_zone": "greater_taipei",
+          "res_short": "📍萬華"
         }
       ],
       "3F": [
@@ -3203,7 +3461,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "王雅雲"
+          "full_name": "王雅雲",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄2號3樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "2F": [
@@ -3215,7 +3476,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "何旭彬"
+          "full_name": "何旭彬",
+          "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄2號2樓",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ],
       "1F": [
@@ -3227,7 +3491,10 @@
           "option": "",
           "completed": false,
           "hasScan": false,
-          "full_name": "林貴英"
+          "full_name": "林貴英",
+          "domicile_addr": "台北市北投區榮華里2鄰明德路215巷2弄2號",
+          "res_zone": "onsite",
+          "res_short": ""
         }
       ]
     }
@@ -3237,7 +3504,60 @@
     
         const DUAL_ROAD_OWNERS = {"蕭憲三": {"parcels": "51-1、51-2、52", "share": "202/1466", "ping": "17.59坪", "doors": "明德路217號1F、225號3F、2弄12號2F"}, "何旭峰": {"parcels": "51-1、51-2、52", "share": "89/1466", "ping": "7.75坪", "doors": "明德路221號4F"}, "何旭彬": {"parcels": "51-1、51-2、52", "share": "89/1466", "ping": "7.75坪", "doors": "2弄2號2F"}, "柳金福": {"parcels": "51-1、51-2、52", "share": "66/1466", "ping": "5.75坪", "doors": "明德路225號4F、2弄12號1F"}, "柳元生": {"parcels": "51-1、51-2、52", "share": "66/1466", "ping": "5.75坪", "doors": "明德路225號2F、2弄12號3F"}, "黃寶珍": {"parcels": "51-1、51-2、52", "share": "66/1466", "ping": "5.75坪", "doors": "明德路225號1F"}, "蕭淑芬": {"parcels": "51-1、51-2、52", "share": "533/21990", "ping": "3.09坪", "doors": "2弄14號2F(共有)"}, "蕭淑華": {"parcels": "51-1、51-2、52", "share": "533/21990", "ping": "3.09坪", "doors": "2弄14號2F(共有)"}, "周美玲": {"parcels": "51-1", "share": "89/1466", "ping": "2.99坪", "doors": "明德路221號1F"}, "張芳倍": {"parcels": "52", "share": "533/7330", "ping": "2.84坪", "doors": "2弄14號3F"}, "蕭詠融": {"parcels": "51-1", "share": "533/21990", "ping": "1.20坪", "doors": "2弄14號2F(共有)"}};
     let dualRoadFilterActive = false;
-    const AREA_C_ROAD_DATA = [{"group_name": "道路用地一（44-1、46-1 地號）", "desc": "合計面積 30 m²（約 9.08 坪）", "parcels": [{"parcel": "44-1地號", "area": "26 m² (7.87坪)", "owners": [{"name": "林春雄", "share": "1/42", "ping": "0.19坪"}, {"name": "林義士", "share": "1/9", "ping": "0.87坪"}, {"name": "林虹妤", "share": "1/36", "ping": "0.22坪"}, {"name": "林文琪", "share": "1/36", "ping": "0.22坪"}, {"name": "林頎書", "share": "1/36", "ping": "0.22坪"}, {"name": "林楊美春", "share": "1/36", "ping": "0.22坪"}, {"name": "中華民國(財政部國有財產署)", "share": "3/48", "ping": "0.49坪"}, {"name": "林宴夙", "share": "1/6", "ping": "1.31坪"}, {"name": "臺北市(臺北市政府工務局新建工程處)", "share": "1/48", "ping": "0.16坪"}, {"name": "林石美英", "share": "1/9", "ping": "0.87坪"}, {"name": "魏隆潭", "share": "1/60", "ping": "0.13坪"}, {"name": "魏隆德", "share": "1/120", "ping": "0.07坪"}, {"name": "魏曉苓", "share": "1/120", "ping": "0.07坪"}, {"name": "魏寶蓮", "share": "1/120", "ping": "0.07坪"}, {"name": "魏廷宇", "share": "1/96", "ping": "0.08坪"}, {"name": "魏廷光", "share": "1/96", "ping": "0.08坪"}, {"name": "魏士翔", "share": "1/96", "ping": "0.08坪"}, {"name": "魏浩宇", "share": "1/96", "ping": "0.08坪"}, {"name": "楊惟超", "share": "13/42", "ping": "2.43坪"}]}, {"parcel": "46-1地號", "area": "4 m² (1.21坪)", "owners": [{"name": "林春雄", "share": "1/42", "ping": "0.03坪"}, {"name": "林義士", "share": "1/9", "ping": "0.13坪"}, {"name": "林虹妤", "share": "1/36", "ping": "0.03坪"}, {"name": "林文琪", "share": "1/36", "ping": "0.03坪"}, {"name": "林頎書", "share": "1/36", "ping": "0.03坪"}, {"name": "林楊美春", "share": "1/36", "ping": "0.03坪"}, {"name": "魏隆億", "share": "1/72", "ping": "0.02坪"}, {"name": "魏隆坤", "share": "1/72", "ping": "0.02坪"}, {"name": "魏隆傳", "share": "1/72", "ping": "0.02坪"}, {"name": "林宴夙", "share": "1/6", "ping": "0.20坪"}, {"name": "中華民國(財政部國有財產署)", "share": "1/48", "ping": "0.03坪"}, {"name": "臺北市(臺北市政府工務局新建工程處)", "share": "1/48", "ping": "0.03坪"}, {"name": "林石美英", "share": "1/9", "ping": "0.13坪"}, {"name": "魏隆潭", "share": "1/60", "ping": "0.02坪"}, {"name": "魏隆德", "share": "1/120", "ping": "0.01坪"}, {"name": "魏曉苓", "share": "1/120", "ping": "0.01坪"}, {"name": "魏寶蓮", "share": "1/120", "ping": "0.01坪"}, {"name": "魏廷宇", "share": "1/96", "ping": "0.01坪"}, {"name": "魏廷光", "share": "1/96", "ping": "0.01坪"}, {"name": "魏士翔", "share": "1/96", "ping": "0.01坪"}, {"name": "魏浩宇", "share": "1/96", "ping": "0.01坪"}, {"name": "楊惟超", "share": "13/42", "ping": "0.37坪"}]}]}, {"group_name": "道路用地二（50-1、50-2、51-1、51-2、52 地號）", "desc": "合計面積 535 m²（約 161.84 坪）", "parcels": [{"parcel": "50-1地號", "area": "76 m² (22.99坪)", "owners": [{"name": "中國房屋開發股份有限公司", "share": "1/1", "ping": "22.99坪"}]}, {"parcel": "50-2地號", "area": "37 m² (11.19坪)", "owners": [{"name": "中國房屋開發股份有限公司", "share": "1/1", "ping": "11.19坪"}]}, {"parcel": "51-1地號", "area": "163 m² (49.31坪)", "owners": [{"name": "蕭文藤", "share": "533/7330", "ping": "3.59坪"}, {"name": "柳金福", "share": "66/1466", "ping": "2.22坪"}, {"name": "柳元生", "share": "66/1466", "ping": "2.22坪"}, {"name": "蕭憲三", "share": "202/1466", "ping": "6.79坪"}, {"name": "胡清美", "share": "1599/7330", "ping": "10.76坪"}, {"name": "黃寶珍", "share": "66/1466", "ping": "2.22坪"}, {"name": "林鄭德子", "share": "266/1466", "ping": "8.95坪"}, {"name": "何旭峰", "share": "89/1466", "ping": "2.99坪"}, {"name": "何旭彬", "share": "89/1466", "ping": "2.99坪"}, {"name": "周美玲", "share": "89/1466", "ping": "2.99坪"}, {"name": "蕭詠融", "share": "533/21990", "ping": "1.20坪"}, {"name": "蕭淑芬", "share": "533/21990", "ping": "1.20坪"}, {"name": "蕭淑華", "share": "533/21990", "ping": "1.20坪"}]}, {"parcel": "51-2地號", "area": "130 m² (39.33坪)", "owners": [{"name": "蕭文藤", "share": "533/7330", "ping": "2.86坪"}, {"name": "柳金福", "share": "66/1466", "ping": "1.77坪"}, {"name": "柳元生", "share": "66/1466", "ping": "1.77坪"}, {"name": "蕭憲三", "share": "202/1466", "ping": "5.42坪"}, {"name": "胡清美", "share": "1599/7330", "ping": "8.58坪"}, {"name": "黃寶珍", "share": "66/1466", "ping": "1.77坪"}, {"name": "林鄭德子", "share": "266/1466", "ping": "7.14坪"}, {"name": "何旭峰", "share": "89/1466", "ping": "2.39坪"}, {"name": "何旭彬", "share": "89/1466", "ping": "2.39坪"}, {"name": "何睿哲", "share": "89/2932", "ping": "1.19坪"}, {"name": "何宜蕙", "share": "89/2932", "ping": "1.19坪"}, {"name": "蕭淑芬", "share": "533/21990", "ping": "0.95坪"}, {"name": "蕭淑華", "share": "533/21990", "ping": "0.95坪"}, {"name": "蕭鈺霖", "share": "1066/43980", "ping": "0.95坪"}]}, {"parcel": "52地號", "area": "129 m² (39.02坪)", "owners": [{"name": "柳金福", "share": "66/1466", "ping": "1.76坪"}, {"name": "柳元生", "share": "66/1466", "ping": "1.76坪"}, {"name": "蕭憲三", "share": "202/1466", "ping": "5.38坪"}, {"name": "胡清美", "share": "1599/7330", "ping": "8.51坪"}, {"name": "黃寶珍", "share": "66/1466", "ping": "1.76坪"}, {"name": "林鄭德子", "share": "266/1466", "ping": "7.08坪"}, {"name": "何旭峰", "share": "89/1466", "ping": "2.37坪"}, {"name": "何旭彬", "share": "89/1466", "ping": "2.37坪"}, {"name": "何睿哲", "share": "89/2932", "ping": "1.18坪"}, {"name": "何宜蕙", "share": "89/2932", "ping": "1.18坪"}, {"name": "蕭淑芬", "share": "533/21990", "ping": "0.95坪"}, {"name": "蕭淑華", "share": "533/21990", "ping": "0.95坪"}, {"name": "張芳倍", "share": "533/7330", "ping": "2.84坪"}, {"name": "蕭鈺霖", "share": "533/21990", "ping": "0.95坪"}]}]}];
+    let activeResZoneFilter = "";
+
+    function getResBadgeHtml(o, compact = true) {
+      if (!o || !o.res_short) return "";
+      const z = o.res_zone;
+      let cls = "text-sky-300 bg-sky-950/90 border-sky-600/70";
+      if (z === "greater_taipei") cls = "text-purple-200 bg-purple-950/90 border-purple-500/70";
+      else if (z === "other_county") cls = "text-rose-200 bg-rose-950/90 border-rose-500/70";
+      const pad = compact ? "text-[9px] px-1 mt-0.5" : "text-[10px] px-2 py-0.5";
+      const safeAddr = (o.domicile_addr || "").replace(/"/g, "&quot;");
+      return `<div class="${pad} font-black border rounded leading-tight whitespace-nowrap inline-block ${cls}" title="戶籍住址：${safeAddr}">${o.res_short}</div>`;
+    }
+
+    function copyDomicileAddress(addr) {
+      if (!addr) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(() => showToast("已複製戶籍住址：" + addr)).catch(() => prompt("請手動複製住址：", addr));
+      } else {
+        prompt("請手動複製住址：", addr);
+      }
+    }
+
+    function toggleResZoneFilter(zone) {
+      if (activeResZoneFilter === zone) {
+        activeResZoneFilter = "";
+      } else {
+        activeResZoneFilter = zone;
+        currentActiveSurnameFilter = "";
+        dualRoadFilterActive = false;
+      }
+      updateResFilterButtonsUI();
+      renderSurnameFilterChips();
+      applySurnameHighlight();
+    }
+
+    function updateResFilterButtonsUI() {
+      const btnDual = document.getElementById("btnDualRoadFilter");
+      if (btnDual) {
+        btnDual.className = dualRoadFilterActive
+          ? "px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 border border-amber-300 text-xs font-black transition flex items-center gap-1.5 shadow-md ring-2 ring-amber-300 cursor-pointer"
+          : "px-3 py-1.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/70 text-xs font-black transition flex items-center gap-1.5 shadow-xs cursor-pointer";
+      }
+      const map = {
+        "onsite": { id: "btnResOnsite", on: "bg-emerald-500 text-slate-950 border-emerald-300 ring-2 ring-emerald-300", off: "bg-emerald-950/70 hover:bg-emerald-900 text-emerald-300 border-emerald-600/60" },
+        "nearby": { id: "btnResNearby", on: "bg-sky-500 text-slate-950 border-sky-300 ring-2 ring-sky-300", off: "bg-sky-950/70 hover:bg-sky-900 text-sky-300 border-sky-600/60" },
+        "far":    { id: "btnResFar",    on: "bg-rose-500 text-white border-rose-300 ring-2 ring-rose-300", off: "bg-rose-950/70 hover:bg-rose-900 text-rose-200 border-rose-600/60" }
+      };
+      Object.entries(map).forEach(([k, cfg]) => {
+        const el = document.getElementById(cfg.id);
+        if (!el) return;
+        el.className = "px-2.5 py-1.5 rounded-xl border text-xs font-black transition flex items-center gap-1 shadow-xs cursor-pointer " + (activeResZoneFilter === k ? cfg.on : cfg.off);
+      });
+    }
+    const AREA_C_ROAD_DATA = [{"group_name": "道路用地一（44-1、46-1 地號）", "desc": "合計面積 30 m²（約 9.08 坪）", "parcels": [{"parcel": "44-1地號", "area": "26 m² (7.87坪)", "owners": [{"name": "林春雄", "share": "1/42", "ping": "0.19坪", "domicile_addr": "台北市北投區振華里23鄰懷德街78巷3號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林義士", "share": "1/9", "ping": "0.87坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷4號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林虹妤", "share": "1/36", "ping": "0.22坪", "domicile_addr": "新北市土城區延吉里4鄰延吉街47巷6號", "res_zone": "greater_taipei", "res_short": "📍土城"}, {"name": "林文琪", "share": "1/36", "ping": "0.22坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷6號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林頎書", "share": "1/36", "ping": "0.22坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷6號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林楊美春", "share": "1/36", "ping": "0.22坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷6號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "中華民國(財政部國有財產署)", "share": "3/48", "ping": "0.49坪", "domicile_addr": "台北市中正區愛國西路2號", "res_zone": "greater_taipei", "res_short": "📍中正"}, {"name": "林宴夙", "share": "1/6", "ping": "1.31坪", "domicile_addr": "台北市士林區天玉里8鄰天母西路5巷3號2樓", "res_zone": "nearby", "res_short": "📍士林"}, {"name": "臺北市(臺北市政府工務局新建工程處)", "share": "1/48", "ping": "0.16坪", "domicile_addr": "台北市信義區市府路1號4樓南區", "res_zone": "greater_taipei", "res_short": "📍信義"}, {"name": "林石美英", "share": "1/9", "ping": "0.87坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段46之1號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏隆潭", "share": "1/60", "ping": "0.13坪", "domicile_addr": "台北市北投區石牌里3鄰明德路51號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏隆德", "share": "1/120", "ping": "0.07坪", "domicile_addr": "台北市北投區石牌里3鄰明德路51號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏曉苓", "share": "1/120", "ping": "0.07坪", "domicile_addr": "新北市八里區詢塘里10鄰中山路二段406巷13號", "res_zone": "greater_taipei", "res_short": "📍八里"}, {"name": "魏寶蓮", "share": "1/120", "ping": "0.07坪", "domicile_addr": "新北市三重區維德里4鄰三和路三段139巷3號5樓", "res_zone": "greater_taipei", "res_short": "📍三重"}, {"name": "魏廷宇", "share": "1/96", "ping": "0.08坪", "domicile_addr": "台北市北投區石牌里3鄰致遠一路一段12號4樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏廷光", "share": "1/96", "ping": "0.08坪", "domicile_addr": "台北市北投區石牌里3鄰致遠一路一段8號3樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏士翔", "share": "1/96", "ping": "0.08坪", "domicile_addr": "台北市北投區石牌里3鄰致遠一路一段8號2樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏浩宇", "share": "1/96", "ping": "0.08坪", "domicile_addr": "宜蘭縣羅東鎮維揚里9鄰西寧路85號", "res_zone": "other_county", "res_short": "📮宜蘭"}, {"name": "楊惟超", "share": "13/42", "ping": "2.43坪", "domicile_addr": "台北市士林區天玉里8鄰天母西路5巷3號7樓", "res_zone": "nearby", "res_short": "📍士林"}]}, {"parcel": "46-1地號", "area": "4 m² (1.21坪)", "owners": [{"name": "林春雄", "share": "1/42", "ping": "0.03坪", "domicile_addr": "台北市北投區振華里23鄰懷德街78巷3號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林義士", "share": "1/9", "ping": "0.13坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷4號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林虹妤", "share": "1/36", "ping": "0.03坪", "domicile_addr": "新北市土城區延吉里4鄰延吉街47巷6號", "res_zone": "greater_taipei", "res_short": "📍土城"}, {"name": "林文琪", "share": "1/36", "ping": "0.03坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷6號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林頎書", "share": "1/36", "ping": "0.03坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷6號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林楊美春", "share": "1/36", "ping": "0.03坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段48巷6號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏隆億", "share": "1/72", "ping": "0.02坪", "domicile_addr": "台北市北投區永和里2鄰行義路23巷2號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏隆坤", "share": "1/72", "ping": "0.02坪", "domicile_addr": "台北市北投區文林里19鄰建民路36巷5號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏隆傳", "share": "1/72", "ping": "0.02坪", "domicile_addr": "台北市北投區文林里19鄰建民路36巷5號2樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "林宴夙", "share": "1/6", "ping": "0.20坪", "domicile_addr": "台北市士林區天玉里8鄰天母西路5巷3號2樓", "res_zone": "nearby", "res_short": "📍士林"}, {"name": "中華民國(財政部國有財產署)", "share": "1/48", "ping": "0.03坪", "domicile_addr": "台北市中正區愛國西路2號", "res_zone": "greater_taipei", "res_short": "📍中正"}, {"name": "臺北市(臺北市政府工務局新建工程處)", "share": "1/48", "ping": "0.03坪", "domicile_addr": "台北市信義區市府路1號4樓南區", "res_zone": "greater_taipei", "res_short": "📍信義"}, {"name": "林石美英", "share": "1/9", "ping": "0.13坪", "domicile_addr": "台北市北投區榮華里19鄰東華街一段46之1號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏隆潭", "share": "1/60", "ping": "0.02坪", "domicile_addr": "台北市北投區石牌里3鄰明德路51號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏隆德", "share": "1/120", "ping": "0.01坪", "domicile_addr": "台北市北投區石牌里3鄰明德路51號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏曉苓", "share": "1/120", "ping": "0.01坪", "domicile_addr": "新北市八里區詢塘里10鄰中山路二段406巷13號", "res_zone": "greater_taipei", "res_short": "📍八里"}, {"name": "魏寶蓮", "share": "1/120", "ping": "0.01坪", "domicile_addr": "新北市三重區維德里4鄰三和路三段139巷3號5樓", "res_zone": "greater_taipei", "res_short": "📍三重"}, {"name": "魏廷宇", "share": "1/96", "ping": "0.01坪", "domicile_addr": "台北市北投區石牌里3鄰致遠一路一段12號4樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏廷光", "share": "1/96", "ping": "0.01坪", "domicile_addr": "台北市北投區石牌里3鄰致遠一路一段8號3樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏士翔", "share": "1/96", "ping": "0.01坪", "domicile_addr": "台北市北投區石牌里3鄰致遠一路一段8號2樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "魏浩宇", "share": "1/96", "ping": "0.01坪", "domicile_addr": "宜蘭縣羅東鎮維揚里9鄰西寧路85號", "res_zone": "other_county", "res_short": "📮宜蘭"}, {"name": "楊惟超", "share": "13/42", "ping": "0.37坪", "domicile_addr": "台北市士林區天玉里8鄰天母西路5巷3號7樓", "res_zone": "nearby", "res_short": "📍士林"}]}]}, {"group_name": "道路用地二（50-1、50-2、51-1、51-2、52 地號）", "desc": "合計面積 535 m²（約 161.84 坪）", "parcels": [{"parcel": "50-1地號", "area": "76 m² (22.99坪)", "owners": [{"name": "中國房屋開發股份有限公司", "share": "1/1", "ping": "22.99坪", "domicile_addr": "台北市大同區華陰街91號4樓之1", "res_zone": "greater_taipei", "res_short": "📍大同"}]}, {"parcel": "50-2地號", "area": "37 m² (11.19坪)", "owners": [{"name": "中國房屋開發股份有限公司", "share": "1/1", "ping": "11.19坪", "domicile_addr": "台北市大同區華陰街91號4樓之1", "res_zone": "greater_taipei", "res_short": "📍大同"}]}, {"parcel": "51-1地號", "area": "163 m² (49.31坪)", "owners": [{"name": "蕭文藤", "share": "533/7330", "ping": "3.59坪", "domicile_addr": "台北市北投區裕民里16鄰懷德街41號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "柳金福", "share": "66/1466", "ping": "2.22坪", "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄12號", "res_zone": "onsite", "res_short": ""}, {"name": "柳元生", "share": "66/1466", "ping": "2.22坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "蕭憲三", "share": "202/1466", "ping": "6.79坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號3樓", "res_zone": "onsite", "res_short": ""}, {"name": "胡清美", "share": "1599/7330", "ping": "10.76坪", "domicile_addr": "台北市士林區德行里1鄰福國路15巷31號3樓", "res_zone": "nearby", "res_short": "📍士林"}, {"name": "黃寶珍", "share": "66/1466", "ping": "2.22坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號", "res_zone": "onsite", "res_short": ""}, {"name": "林鄭德子", "share": "266/1466", "ping": "8.95坪", "domicile_addr": "台北市北投區振華里12鄰明德路223號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "何旭峰", "share": "89/1466", "ping": "2.99坪", "domicile_addr": "台北市北投區振華里12鄰明德路221號4樓", "res_zone": "onsite", "res_short": ""}, {"name": "何旭彬", "share": "89/1466", "ping": "2.99坪", "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄2號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "周美玲", "share": "89/1466", "ping": "2.99坪", "domicile_addr": "台北市北投區振華里12鄰明德路221號", "res_zone": "onsite", "res_short": ""}, {"name": "蕭詠融", "share": "533/21990", "ping": "1.20坪", "domicile_addr": "台北市北投區裕民里16鄰懷德街43號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "蕭淑芬", "share": "533/21990", "ping": "1.20坪", "domicile_addr": "新北市淡水區文化里14鄰新民街19巷8號5樓", "res_zone": "greater_taipei", "res_short": "📍淡水"}, {"name": "蕭淑華", "share": "533/21990", "ping": "1.20坪", "domicile_addr": "台北市北投區裕民里16鄰懷德街43號", "res_zone": "nearby", "res_short": "📍北投"}]}, {"parcel": "51-2地號", "area": "130 m² (39.33坪)", "owners": [{"name": "蕭文藤", "share": "533/7330", "ping": "2.86坪", "domicile_addr": "台北市北投區裕民里16鄰懷德街41號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "柳金福", "share": "66/1466", "ping": "1.77坪", "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄12號", "res_zone": "onsite", "res_short": ""}, {"name": "柳元生", "share": "66/1466", "ping": "1.77坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "蕭憲三", "share": "202/1466", "ping": "5.42坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號3樓", "res_zone": "onsite", "res_short": ""}, {"name": "胡清美", "share": "1599/7330", "ping": "8.58坪", "domicile_addr": "台北市士林區德行里1鄰福國路15巷31號3樓", "res_zone": "nearby", "res_short": "📍士林"}, {"name": "黃寶珍", "share": "66/1466", "ping": "1.77坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號", "res_zone": "onsite", "res_short": ""}, {"name": "林鄭德子", "share": "266/1466", "ping": "7.14坪", "domicile_addr": "台北市北投區振華里12鄰明德路223號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "何旭峰", "share": "89/1466", "ping": "2.39坪", "domicile_addr": "台北市北投區振華里12鄰明德路221號4樓", "res_zone": "onsite", "res_short": ""}, {"name": "何旭彬", "share": "89/1466", "ping": "2.39坪", "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄2號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "何睿哲", "share": "89/2932", "ping": "1.19坪", "domicile_addr": "台北市北投區裕民里4鄰明德路201號5樓之5", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "何宜蕙", "share": "89/2932", "ping": "1.19坪", "domicile_addr": "台北市北投區振華里20鄰明德路215巷7號3樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "蕭淑芬", "share": "533/21990", "ping": "0.95坪", "domicile_addr": "新北市淡水區文化里14鄰新民街19巷8號5樓", "res_zone": "greater_taipei", "res_short": "📍淡水"}, {"name": "蕭淑華", "share": "533/21990", "ping": "0.95坪", "domicile_addr": "台北市北投區裕民里16鄰懷德街43號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "蕭鈺霖", "share": "1066/43980", "ping": "0.95坪", "domicile_addr": "新北市林口區仁愛里17鄰文化二路一段376巷3號10樓之2", "res_zone": "greater_taipei", "res_short": "📍林口"}]}, {"parcel": "52地號", "area": "129 m² (39.02坪)", "owners": [{"name": "柳金福", "share": "66/1466", "ping": "1.76坪", "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄12號", "res_zone": "onsite", "res_short": ""}, {"name": "柳元生", "share": "66/1466", "ping": "1.76坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "蕭憲三", "share": "202/1466", "ping": "5.38坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號3樓", "res_zone": "onsite", "res_short": ""}, {"name": "胡清美", "share": "1599/7330", "ping": "8.51坪", "domicile_addr": "台北市士林區德行里1鄰福國路15巷31號3樓", "res_zone": "nearby", "res_short": "📍士林"}, {"name": "黃寶珍", "share": "66/1466", "ping": "1.76坪", "domicile_addr": "台北市北投區振華里12鄰明德路225號", "res_zone": "onsite", "res_short": ""}, {"name": "林鄭德子", "share": "266/1466", "ping": "7.08坪", "domicile_addr": "台北市北投區振華里12鄰明德路223號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "何旭峰", "share": "89/1466", "ping": "2.37坪", "domicile_addr": "台北市北投區振華里12鄰明德路221號4樓", "res_zone": "onsite", "res_short": ""}, {"name": "何旭彬", "share": "89/1466", "ping": "2.37坪", "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄2號2樓", "res_zone": "onsite", "res_short": ""}, {"name": "何睿哲", "share": "89/2932", "ping": "1.18坪", "domicile_addr": "台北市北投區裕民里4鄰明德路201號5樓之5", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "何宜蕙", "share": "89/2932", "ping": "1.18坪", "domicile_addr": "台北市北投區振華里20鄰明德路215巷7號3樓", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "蕭淑芬", "share": "533/21990", "ping": "0.95坪", "domicile_addr": "新北市淡水區文化里14鄰新民街19巷8號5樓", "res_zone": "greater_taipei", "res_short": "📍淡水"}, {"name": "蕭淑華", "share": "533/21990", "ping": "0.95坪", "domicile_addr": "台北市北投區裕民里16鄰懷德街43號", "res_zone": "nearby", "res_short": "📍北投"}, {"name": "張芳倍", "share": "533/7330", "ping": "2.84坪", "domicile_addr": "台北市北投區振華里12鄰明德路215巷2弄14號3樓", "res_zone": "onsite", "res_short": ""}, {"name": "蕭鈺霖", "share": "533/21990", "ping": "0.95坪", "domicile_addr": "新北市林口區仁愛里17鄰文化二路一段376巷3號10樓之2", "res_zone": "greater_taipei", "res_short": "📍林口"}]}]}];
 
     function renderAreaCRoadSection() {
       const container = document.getElementById("areaCRoadContainer");
@@ -3294,7 +3614,7 @@
             const titleText = dualInfo
               ? `⭐ 雙重持分地主｜建物：${dualInfo.doors}｜本筆道路持分 ${o.share} (${o.ping})`
               : `持分 ${o.share} (${o.ping})`;
-            html += `<button type="button" onclick="openVisitLogModal('${p.parcel}', '道路用地', '${o.name}', '')" class="px-2 py-1 rounded-md border text-[11px] font-bold transition flex items-center gap-1 ${btnStyle}" data-surname="${s}" data-dual-road="${dualInfo ? '1' : '0'}" title="${titleText}">
+            html += `<button type="button" onclick="openVisitLogModal('${p.parcel}', '道路用地', '${o.name}', '')" class="px-2 py-1 rounded-md border text-[11px] font-bold transition flex items-center gap-1 ${btnStyle}" data-surname="${s}" data-dual-road="${dualInfo ? '1' : '0'}" data-res-zone="${o.res_zone || ''}" title="${titleText}${o.domicile_addr ? '｜戶籍：' + o.domicile_addr : ''}">
               ${dualInfo ? `<span class="text-[10px]">🏠</span>` : ""}
               <span class="${textCls}">${o.name}</span>
               ${o.share ? `<span class="text-[10px] text-slate-400 font-normal">(${o.share})</span>` : ""}
@@ -3384,21 +3704,17 @@
       dualRoadFilterActive = !dualRoadFilterActive;
       if (dualRoadFilterActive) {
         currentActiveSurnameFilter = '';
+        activeResZoneFilter = '';
       }
-      const btn = document.getElementById('btnDualRoadFilter');
-      if (btn) {
-        btn.className = dualRoadFilterActive
-          ? 'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 border border-amber-300 text-xs font-black transition flex items-center gap-1.5 shadow-md ring-2 ring-amber-300 cursor-pointer'
-          : 'px-3 py-1.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/70 text-xs font-black transition flex items-center gap-1.5 shadow-xs cursor-pointer';
-      }
+      updateResFilterButtonsUI();
       renderSurnameFilterChips();
       applySurnameHighlight();
     }
 
     function toggleSurnameFilter(surname) {
       dualRoadFilterActive = false;
-      const btn = document.getElementById('btnDualRoadFilter');
-      if (btn) btn.className = 'px-3 py-1.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/70 text-xs font-black transition flex items-center gap-1.5 shadow-xs cursor-pointer';
+      activeResZoneFilter = '';
+      updateResFilterButtonsUI();
       if (currentActiveSurnameFilter === surname) {
         currentActiveSurnameFilter = '';
       } else {
@@ -3411,8 +3727,8 @@
     function clearSurnameFilter() {
       currentActiveSurnameFilter = '';
       dualRoadFilterActive = false;
-      const btn = document.getElementById('btnDualRoadFilter');
-      if (btn) btn.className = 'px-3 py-1.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/70 text-xs font-black transition flex items-center gap-1.5 shadow-xs cursor-pointer';
+      activeResZoneFilter = '';
+      updateResFilterButtonsUI();
       renderSurnameFilterChips();
       applySurnameHighlight();
     }
@@ -3422,14 +3738,17 @@
       els.forEach(el => {
         const s = el.getAttribute('data-surname');
         const isDual = el.getAttribute('data-dual-road') === '1';
+        const rZone = el.getAttribute('data-res-zone') || '';
         if (dualRoadFilterActive) {
-          if (isDual) {
-            el.classList.add('surname-highlight-ring');
-            el.classList.remove('surname-dimmed');
-          } else {
-            el.classList.remove('surname-highlight-ring');
-            el.classList.add('surname-dimmed');
-          }
+          el.classList.toggle('surname-highlight-ring', isDual);
+          el.classList.toggle('surname-dimmed', !isDual);
+        } else if (activeResZoneFilter) {
+          let match = false;
+          if (activeResZoneFilter === 'onsite') match = (rZone === 'onsite');
+          else if (activeResZoneFilter === 'nearby') match = (rZone === 'nearby');
+          else if (activeResZoneFilter === 'far') match = (rZone === 'greater_taipei' || rZone === 'other_county');
+          el.classList.toggle('surname-highlight-ring', match);
+          el.classList.toggle('surname-dimmed', !match);
         } else if (!currentActiveSurnameFilter) {
           el.classList.remove('surname-highlight-ring', 'surname-dimmed');
         } else if (s === currentActiveSurnameFilter) {
@@ -4148,9 +4467,42 @@
 
       document.getElementById('vlModalTitle').innerText = `現場拜訪紀錄 • ${building} ${floor}`;
       document.getElementById('vlUnitBadge').innerText = `${building} ${floor}`;
-      document.getElementById('vlOwnerName').innerText = `${currentVlOwner}${currentVlDisplayId}`;
+      // 查找完整姓名與 V 欄戶籍住址（同時支援建物與 C 區道路用地）
+      let matchedObj = null;
+      if (floor === '道路用地') {
+        AREA_C_ROAD_DATA.forEach(g => g.parcels.forEach(p => {
+          if (p.parcel === building) {
+            const found = p.owners.find(x => x.name === currentVlOwner);
+            if (found) matchedObj = found;
+          }
+        }));
+      } else {
+        const bObj = [...AREA_A_DATA, ...AREA_B_DATA].find(b => b.building === building);
+        if (bObj && bObj.floors[floor]) {
+          matchedObj = bObj.floors[floor].find(o => o.name === currentVlOwner && (!currentVlDisplayId || o.display_id === currentVlDisplayId)) || bObj.floors[floor][0];
+        }
+      }
+      const displayFullName = (matchedObj && matchedObj.full_name) ? matchedObj.full_name : currentVlOwner;
+      document.getElementById('vlOwnerName').innerText = `${displayFullName} ${currentVlDisplayId}`.trim();
       document.getElementById('vlIdCode').innerText = matched && matched.id_code ? `(${matched.id_code})` : '';
-      document.getElementById('vlAddress').innerText = `台北市北投區明德路${building} ${floor}`;
+      document.getElementById('vlAddress').innerText = floor === '道路用地'
+        ? `標的：北投區振興段三小段 ${building}（道路用地）`
+        : `房屋門牌：台北市北投區明德路${building} ${floor}`;
+
+      const domRow = document.getElementById('vlDomicileRow');
+      const domText = document.getElementById('vlDomicileText');
+      const domMap = document.getElementById('vlDomicileMapLink');
+      const domCopy = document.getElementById('vlDomicileCopyBtn');
+      const domAddr = matchedObj && matchedObj.domicile_addr ? matchedObj.domicile_addr : '';
+      if (domRow && domAddr) {
+        domRow.classList.remove('hidden');
+        const zoneTag = matchedObj.res_zone === 'onsite' ? '（基地內）' : (matchedObj.res_short ? `（${matchedObj.res_short}）` : '');
+        domText.innerText = domAddr + zoneTag;
+        domMap.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(domAddr)}`;
+        domCopy.onclick = () => copyDomicileAddress(domAddr);
+      } else if (domRow) {
+        domRow.classList.add('hidden');
+      }
 
       const state = getOwnerDisplayState(currentVlUnitKey, { name: currentVlOwner, display_id: currentVlDisplayId });
       const tagEl = document.getElementById('vlCurrentStatusTag');
@@ -4362,12 +4714,13 @@
 
           const dualInfo = DUAL_ROAD_OWNERS[o.full_name || o.name];
           const dualBadge = dualInfo ? `<div class="text-[9px] font-black text-amber-300 bg-amber-950/90 border border-amber-500/70 rounded px-1 mt-0.5 leading-tight whitespace-nowrap" title="同時持有道路用地：${dualInfo.parcels} 地號（持分 ${dualInfo.share}，共 ${dualInfo.ping}）">🛣️ 含道路 ${dualInfo.ping}</div>` : '';
+          const resBadge = getResBadgeHtml(o, true);
           inner += `
-            <div class="text-[12px] px-1.5 py-1.5 mb-1.5 last:mb-0 flex flex-col items-center justify-center rounded-lg border ${rowBg}" data-surname="${s}" data-dual-road="${dualInfo ? '1' : '0'}" onclick="event.stopPropagation(); openVisitLogModal('${building}', '${floor}', '${o.name}', '${st.displayId}')">
+            <div class="text-[12px] px-1.5 py-1.5 mb-1.5 last:mb-0 flex flex-col items-center justify-center rounded-lg border ${rowBg}" data-surname="${s}" data-dual-road="${dualInfo ? '1' : '0'}" data-res-zone="${o.res_zone || ''}" onclick="event.stopPropagation(); openVisitLogModal('${building}', '${floor}', '${o.name}', '${st.displayId}')">
               <div class="font-black leading-tight whitespace-nowrap text-center">
                 <span class="${textCls}">${o.full_name || o.name} ${st.displayId}</span>
               </div>
-              ${dualBadge}
+              <div class="flex flex-wrap items-center justify-center gap-1">${resBadge}${dualBadge}</div>
               <div class="flex items-center justify-center gap-1.5 mt-1">
                 ${actionBtns}
               </div>
@@ -4404,12 +4757,13 @@
 
         const dualInfo = DUAL_ROAD_OWNERS[o.full_name || o.name];
         const dualBadge = dualInfo ? `<div class="text-[10px] font-black text-amber-300 bg-amber-950/90 border border-amber-500/70 rounded px-1.5 py-0.5 mt-0.5 inline-block leading-tight whitespace-nowrap" title="同時持有道路用地：${dualInfo.parcels} 地號（持分 ${dualInfo.share}，共 ${dualInfo.ping}）">🛣️ 含道路 ${dualInfo.ping}</div>` : '';
+        const resBadge = getResBadgeHtml(o, true);
 
         let inner = `
           <div class="font-black text-[12px] leading-tight whitespace-nowrap text-center">
             <span class="${textCls}">${o.full_name || o.name} ${st.displayId}</span>
           </div>
-          ${dualBadge}
+          ${(resBadge || dualBadge) ? `<div class="flex flex-wrap items-center justify-center gap-1 mt-0.5">${resBadge}${dualBadge}</div>` : ''}
           <div class="flex items-center justify-center gap-1.5 mt-1">
             ${actionBtns}
           </div>
@@ -4421,6 +4775,7 @@
         return `<td class="p-2 border border-slate-300 ${cellBg} cursor-pointer hover:shadow-md hover:ring-2 hover:ring-indigo-400 transition-all select-none align-middle"
                     data-surname="${s}"
                     data-dual-road="${dualInfo ? '1' : '0'}"
+                    data-res-zone="${o.res_zone || ''}"
                     onclick="handleUnitClick('${building}', '${floor}')"
                     title="點擊選擇 ${building} ${floor} 拜訪結果">
           ${inner}
@@ -5357,6 +5712,14 @@
               <div class="flex flex-col items-start gap-1">
                 <span class="text-[14px] font-black leading-tight tracking-wide"><span class="${textCls}">${o.full_name || o.name} ${st.displayId}</span></span>
                 ${DUAL_ROAD_OWNERS[o.full_name || o.name] ? `<span class="text-[10px] font-black text-amber-300 bg-amber-950/90 border border-amber-500/70 px-2 py-0.5 rounded-full">🛣️ 含道路 ${DUAL_ROAD_OWNERS[o.full_name || o.name].ping}（${DUAL_ROAD_OWNERS[o.full_name || o.name].parcels}地號）</span>` : ''}
+                ${o.domicile_addr ? (o.res_zone === 'onsite'
+                  ? `<span class="text-[10px] text-emerald-400/90 font-bold">🏠 住基地內</span>`
+                  : `<div class="text-[11px] text-slate-300 leading-snug mt-0.5 flex flex-wrap items-center gap-1.5">
+                       ${getResBadgeHtml(o, false)}
+                       <span class="text-slate-300">${o.domicile_addr}</span>
+                       <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.domicile_addr)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="px-1.5 py-0.5 rounded bg-sky-900/80 text-sky-200 border border-sky-600/60 text-[10px] font-bold">🗺️導航</a>
+                       <button type="button" onclick="event.stopPropagation(); copyDomicileAddress('${o.domicile_addr.replace(/'/g, "")}')" class="px-1.5 py-0.5 rounded bg-slate-700 text-slate-200 text-[10px] font-bold">📋複製</button>
+                     </div>`) : ''}
                 ${st.completed ? `<span class="text-[11px] font-black text-emerald-300 bg-emerald-950/80 border border-emerald-600/70 px-2 py-0.5 rounded-full">已完成調查</span>` : ''}
                 ${st.option === 'opt1' ? `<span class="text-[11px] font-black text-blue-200 bg-blue-950/80 border border-blue-600/70 px-2 py-0.5 rounded-full">同意(未簽)</span>` : ''}
               </div>
