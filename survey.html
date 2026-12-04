@@ -194,8 +194,7 @@
       <div class="flex flex-wrap items-center justify-between gap-4 border-b pb-4 mb-4">
         <div>
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 text-xs font-black rounded-lg bg-indigo-600 text-white shadow-xs">都更現場拜訪作業系統</span>
-            <h1 class="text-xl font-black text-slate-900">北投明德案 • 全體所有權人立體意向總覽（精確回報版）</h1>
+            <h1 class="text-xl font-black text-slate-900">都更拜訪系統·北投明德路都更案</h1>
           </div>
           <p class="text-xs text-slate-500 mt-1">
             全區 68 個產權單元 • <strong>全體所有權人持分總計 85 份（人次）</strong> • 依身分證去重獨立地主 64 人
@@ -208,18 +207,12 @@
             <span id="cloudStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="cloudStatusText">🟡 離線模式 (點擊串接雲端)</span>
           </button>
-          <button type="button" onclick="openScanUploadModal()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs shadow-xs flex items-center gap-1.5 transition">
-            <span>📤</span> 上載紙本調查表掃描檔
-          </button>
+
           <a href="genealogy.html" class="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-black text-xs shadow-xs flex items-center gap-1.5 transition" title="檢視地主家族譜系、長輩婚姻與人物情報網絡圖譜">
             <span>🌳</span> 家族譜系與人物圖譜
           </a>
-          <button type="button" onclick="openMobileGuideModal()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-300 font-black text-xs border border-indigo-200 shadow-2xs flex items-center gap-1.5 transition">
-            <span>📱</span> 手機/iPad 連線教學
-          </button>
-          <button type="button" onclick="resetAllSurveysConfirm()" class="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-red-50 text-slate-400 hover:text-red-600 font-bold text-xs border border-slate-200 transition">
-            清空暫存還原預設
-          </button>
+
+
         </div>
       </div>
 
@@ -309,13 +302,12 @@
     <!-- 檢視模式切換列 (桌機塔圖 vs 手機逐棟大卡片) -->
     <div class="flex items-center justify-between bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs flex-wrap gap-2">
       <div class="flex items-center gap-2">
-        <span class="text-xs font-bold text-slate-500">檢視模式：</span>
         <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-bold">
           <button type="button" id="btnModeTower" onclick="switchViewMode('tower')" class="px-3 py-1.5 rounded-lg bg-white text-indigo-300 shadow-xs transition flex items-center gap-1">
-            <span>🏢</span> 全區立體塔圖
+            <span>🏢</span> 塔圖顯示
           </button>
           <button type="button" id="btnModeMobileCards" onclick="switchViewMode('cards')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1">
-            <span>📱</span> 手機逐棟大卡片 (單手好點選)
+            <span>📱</span> 依門牌號碼
           </button>
         </div>
       </div>
@@ -369,6 +361,8 @@
     </div>
 
     
+    <!-- 塔圖顯示區塊容器 (切換為「依門牌號碼」時完整隱藏) -->
+    <div id="towerTablesSection" class="space-y-6">
     <!-- 同姓家族關聯快捷篩選與標記列 -->
     <div class="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
       <div class="flex items-center justify-between flex-wrap gap-2">
@@ -1051,12 +1045,26 @@
       </div>
     </div>
 
+    </div>
+
+    <!-- 第三大區：兩條道路用地區塊 -->
+    <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4" id="areaCRoadSection">
+      <div class="flex items-center justify-between border-b pb-2 flex-wrap gap-2">
+        <h2 class="text-base font-black text-slate-900 flex items-center gap-2">
+          <span>🛣️ 區域 C：兩條道路用地（44-1、46-1 地號 ＆ 50-1～52 地號）</span>
+          <span class="text-xs font-bold text-amber-300 bg-amber-950/80 px-2 py-0.5 rounded border border-amber-700">道路用地清冊（不計入68戶建物分母）</span>
+        </h2>
+        <span class="text-xs text-slate-400">來源：土地、建物清冊_北投區振興段三小段44-1地號等.xlsx</span>
+      </div>
+      <div id="areaCRoadContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </div>
+
     <!-- 全區現場拜訪與意見回報清冊 (取代原先未實作的大數據區塊) -->
     <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4" id="visitRecordsSection">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/80 pb-3">
         <div>
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 text-xs font-black rounded-lg bg-indigo-600 text-white shadow-xs">現場工作回報</span>
+            
             <h2 class="text-base font-black text-slate-100 flex items-center gap-2">
               <span>📜 現場拜訪與洽談紀錄清冊</span>
               <span class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-indigo-950 text-indigo-300 border border-indigo-700" id="allVisitLogsCountBadge">共 0 筆</span>
@@ -1093,6 +1101,19 @@
             <!-- Populated by JS -->
           </tbody>
         </table>
+      </div>
+    </div>
+
+    <!-- 頁面底部：手機/iPad 連線教學按鈕與系統資訊 -->
+    <div class="py-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400 no-print">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>都更拜訪系統 · 北投明德路都更案</span>
+      </div>
+      <div>
+        <button type="button" onclick="openMobileGuideModal()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 font-bold text-xs border border-slate-700 shadow-2xs flex items-center gap-1.5 transition cursor-pointer">
+          <span>📱</span> 手機/iPad 連線教學
+        </button>
       </div>
     </div>
 
@@ -1841,34 +1862,17 @@
   <div id="paperSurveyScanModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-80 flex items-center justify-center p-2 sm:p-4 hidden overflow-y-auto">
     <div class="bg-white rounded-3xl shadow-2xl border border-slate-300 w-full max-w-4xl my-auto overflow-hidden flex flex-col max-h-[96vh]">
       
-      <!-- Top Action Bar -->
-      <div class="bg-slate-900 px-5 py-3.5 text-white flex items-center justify-between no-print border-b border-slate-800">
-        <div class="flex items-center gap-3">
-          <span class="text-2xl p-1.5 bg-amber-500/20 rounded-xl text-amber-300">📄</span>
-          <div>
-            <div class="flex items-center gap-2">
-              <h3 class="text-sm font-black tracking-wide text-white" id="paperScanModalTitle">紙本調查表掃描檔原件</h3>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 font-bold border border-emerald-400/30">真實訪視原檔</span>
+      <!-- Top Action Bar (單行乾淨標題，無擠壓按鈕，不設頂部重複X) -->
+      <div class="bg-slate-900 px-4 sm:px-6 py-3.5 text-white flex items-center justify-between no-print border-b border-slate-800">
+        <div class="flex items-center gap-2.5 w-full">
+          <span class="text-xl p-1 bg-amber-500/20 rounded-lg text-amber-300 shrink-0">📄</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-sm sm:text-base font-black tracking-wide text-white truncate" id="paperScanModalTitle">紙本調查表掃描檔原件</h3>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 font-bold border border-emerald-400/30 shrink-0">真實訪視原檔</span>
             </div>
-            <p class="text-[11px] text-slate-400" id="paperScanModalSubtitle">實地親訪紙本原件 (.pdf / .png / .jpg) • 原始掃描／翻拍原檔檢視與列印</p>
+            <p class="text-[11px] text-slate-400 truncate" id="paperScanModalSubtitle">實地親訪紙本原件 • 原始掃描／翻拍原檔檢視</p>
           </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <!-- 縮放與旋轉工具列 -->
-          <div class="hidden sm:flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-xl text-xs border border-slate-700">
-            <button type="button" onclick="zoomScanImage(0.1)" class="px-2 py-0.5 rounded hover:bg-slate-700 text-slate-300 font-bold" title="放大">🔍+</button>
-            <button type="button" onclick="zoomScanImage(-0.1)" class="px-2 py-0.5 rounded hover:bg-slate-700 text-slate-300 font-bold" title="縮小">🔍-</button>
-            <button type="button" onclick="resetScanZoom()" class="px-2 py-0.5 rounded hover:bg-slate-700 text-slate-300 font-bold" title="重設大小">100%</button>
-            <button type="button" onclick="rotateScanImage()" class="px-2 py-0.5 rounded hover:bg-slate-700 text-slate-300 font-bold" title="旋轉90度">🔄</button>
-          </div>
-
-          <button type="button" onclick="printPaperSurveyScan()" class="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-md transition">
-            🖨️ 列印掃描檔原件
-          </button>
-          <button type="button" onclick="deleteCurrentViewingScan()" class="px-3 py-1.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-700 font-bold text-xs flex items-center gap-1 shadow-md transition cursor-pointer" title="從本戶移除此掃描檔">
-            🗑️ 移除此掃描檔
-          </button>
-          <button type="button" onclick="closePaperSurveyScan()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-sm transition">✕</button>
         </div>
       </div>
 
@@ -1877,11 +1881,13 @@
         
         <!-- 原檔檢視容器 -->
         <div id="psScanOriginalContainer" class="w-full max-w-3xl bg-white shadow-2xl border border-slate-300 rounded-xl overflow-hidden flex flex-col items-center justify-center p-3 sm:p-6">
-          <div class="flex items-center justify-between w-full border-b pb-2 mb-3 text-[12px] font-bold text-slate-700 no-print">
-            <span id="psScanDocTitleTag">紙本問卷掃描原檔</span>
-            <div class="flex items-center gap-2">
-              <span class="text-[11px] text-slate-400 font-mono" id="psScanDocMeta">--</span>
-              <a id="psDownloadScanLink" href="#" download="問卷掃描檔" class="text-indigo-600 hover:underline text-[11px]">📥 下載原檔</a>
+          <div class="flex flex-col gap-1.5 w-full border-b pb-2.5 mb-3 text-left no-print">
+            <div class="text-xs sm:text-sm font-black text-slate-800 tracking-wide" id="psScanDocTitleTag">紙本問卷掃描原檔</div>
+            <div class="text-[11px] text-slate-500 font-mono leading-relaxed" id="psScanDocMeta">--</div>
+            <div class="pt-0.5">
+              <a id="psDownloadScanLink" href="#" download="問卷掃描檔" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs border border-indigo-200 shadow-2xs transition active:scale-95">
+                <span>📥</span> 下載掃描原檔
+              </a>
             </div>
           </div>
 
@@ -1894,10 +1900,23 @@
 
       </div>
 
-      <!-- Footer -->
-      <div class="p-3 bg-white border-t border-slate-200 flex items-center justify-between no-print">
-        <span class="text-[11px] text-slate-500">※ 點選「列印掃描檔原件」將直接以標準 A4 格式精確輸出紙本原檔。</span>
-        <button type="button" onclick="closePaperSurveyScan()" class="px-5 py-1.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-bold transition">
+      <!-- Footer (列印與移除按鈕移至下方，一律只顯示圖示防變形；下方關閉按鈕反白超醒目) -->
+      <div class="p-3 sm:p-4 bg-slate-900 border-t border-slate-800 flex items-center justify-between gap-3 no-print flex-wrap">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" onclick="printPaperSurveyScan()" class="w-9 h-9 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black flex items-center justify-center text-sm shadow-md active:scale-95 transition cursor-pointer" title="列印掃描檔原件 (A4標準)">
+            🖨️
+          </button>
+          <button type="button" onclick="deleteCurrentViewingScan()" class="w-9 h-9 rounded-xl bg-rose-950/90 hover:bg-rose-900 text-rose-200 border border-rose-700 font-bold flex items-center justify-center text-sm shadow-md active:scale-95 transition cursor-pointer" title="從本戶移除此掃描檔">
+            🗑️
+          </button>
+          <div class="h-5 w-px bg-slate-700 mx-0.5"></div>
+          <button type="button" onclick="zoomScanImage(0.15)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold border border-slate-700 flex items-center justify-center text-xs active:scale-95 transition" title="放大">🔍+</button>
+          <button type="button" onclick="zoomScanImage(-0.15)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold border border-slate-700 flex items-center justify-center text-xs active:scale-95 transition" title="縮小">🔍-</button>
+          <button type="button" onclick="rotateScanImage()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold border border-slate-700 flex items-center justify-center text-xs active:scale-95 transition" title="旋轉90度">🔄</button>
+          <button type="button" onclick="resetScanZoom()" class="px-2 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold border border-slate-700 flex items-center justify-center active:scale-95 transition" title="重設縮放">100%</button>
+        </div>
+
+        <button type="button" onclick="closePaperSurveyScan()" class="px-7 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-black text-sm shadow-xl active:scale-95 transition border border-slate-200 cursor-pointer">
           關閉
         </button>
       </div>
@@ -2050,7 +2069,8 @@
           "note": "【1】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "蕭恒哲"
         },
         {
           "name": "蕭",
@@ -2060,7 +2080,8 @@
           "note": "【11】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "蕭麗茹"
         },
         {
           "name": "蕭",
@@ -2069,7 +2090,8 @@
           "building_ping": "28.04坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "蕭麗玟"
         }
       ],
       "3F": [
@@ -2080,7 +2102,8 @@
           "building_ping": "28.04坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "林蕭清惠"
         }
       ],
       "2F": [
@@ -2091,7 +2114,8 @@
           "building_ping": "28.04坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "周伶馨"
         }
       ],
       "1F": [
@@ -2103,7 +2127,8 @@
           "note": "【3】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "蕭憲三"
         }
       ]
     }
@@ -2123,7 +2148,8 @@
           "note": "【10】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "余育其"
         },
         {
           "name": "余",
@@ -2133,7 +2159,8 @@
           "note": "【10】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "余綵捷"
         },
         {
           "name": "余",
@@ -2143,7 +2170,8 @@
           "note": "【10】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "余立揚"
         },
         {
           "name": "朱",
@@ -2153,7 +2181,8 @@
           "note": "【10】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "朱芊伃"
         }
       ],
       "3F": [
@@ -2165,7 +2194,8 @@
           "note": "【2】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "余漢昌"
         }
       ],
       "2F": [
@@ -2176,7 +2206,8 @@
           "building_ping": "27.03坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "蔡秀美"
         }
       ],
       "1F": [
@@ -2187,7 +2218,8 @@
           "building_ping": "27.03坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "黃鳳足"
         }
       ]
     }
@@ -2206,7 +2238,8 @@
           "building_ping": "29.45坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "何旭峰"
         }
       ],
       "3F": [
@@ -2218,7 +2251,8 @@
           "note": "【2】出租",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "林文正"
         }
       ],
       "2F": [
@@ -2230,7 +2264,8 @@
           "note": "【12】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "詹少青"
         }
       ],
       "1F": [
@@ -2241,7 +2276,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "周美玲"
         }
       ]
     }
@@ -2261,7 +2297,8 @@
           "note": "【6】親戚",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "林凌祥"
         }
       ],
       "3F": [
@@ -2273,7 +2310,8 @@
           "note": "【5】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "林欣漾"
         }
       ],
       "2F": [
@@ -2284,7 +2322,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "林俊賢"
         },
         {
           "name": "張",
@@ -2293,7 +2332,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "張素卿"
         }
       ],
       "1F": [
@@ -2304,7 +2344,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "林郭玉英"
         }
       ]
     }
@@ -2324,7 +2365,8 @@
           "note": "【8】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "柳金福"
         }
       ],
       "3F": [
@@ -2336,7 +2378,8 @@
           "note": "【3】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "蕭憲三"
         }
       ],
       "2F": [
@@ -2348,7 +2391,8 @@
           "note": "【13】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "柳元生"
         }
       ],
       "1F": [
@@ -2359,7 +2403,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "黃寶珍"
         }
       ]
     }
@@ -2379,7 +2424,8 @@
           "note": "【9】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "簡正聰"
         }
       ],
       "3F": [
@@ -2390,7 +2436,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "簡正建"
         }
       ],
       "2F": [
@@ -2401,7 +2448,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "吳瓊媛"
         }
       ],
       "1F": [
@@ -2412,7 +2460,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "周敏祥"
         }
       ]
     }
@@ -2432,7 +2481,8 @@
           "note": "【11】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "江娜娜"
         }
       ],
       "3F": [
@@ -2444,7 +2494,8 @@
           "note": "【10】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "彭冠勳"
         },
         {
           "name": "戴",
@@ -2453,7 +2504,8 @@
           "building_ping": "29.31坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "戴秀如"
         }
       ],
       "2F": [
@@ -2465,7 +2517,8 @@
           "note": "【4】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "江錦章"
         },
         {
           "name": "江",
@@ -2474,7 +2527,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "江錦輝"
         }
       ],
       "1F": [
@@ -2485,7 +2539,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "江錦峰"
         },
         {
           "name": "江",
@@ -2494,7 +2549,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "江英男"
         }
       ]
     }
@@ -2514,7 +2570,8 @@
           "note": "【1】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "江俊廷"
         },
         {
           "name": "江",
@@ -2523,7 +2580,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "江忠致"
         }
       ],
       "3F": [
@@ -2534,7 +2592,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "方陳桂蘭"
         }
       ],
       "2F": [
@@ -2545,7 +2604,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "陳麗雪"
         }
       ],
       "1F": [
@@ -2556,7 +2616,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "李也"
         }
       ]
     }
@@ -2575,7 +2636,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "陳明信"
         }
       ],
       "3F": [
@@ -2587,7 +2649,8 @@
           "note": "【9】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "陳志榕"
         }
       ],
       "2F": [
@@ -2598,7 +2661,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "張素卿"
         }
       ],
       "1F": [
@@ -2609,7 +2673,8 @@
           "building_ping": "27.93坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "高炳麟"
         }
       ]
     }
@@ -2628,7 +2693,8 @@
           "building_ping": "28.85坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "張淑敏"
         }
       ],
       "3F": [
@@ -2639,7 +2705,8 @@
           "building_ping": "28.85坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "陳俊烜"
         }
       ],
       "2F": [
@@ -2650,7 +2717,8 @@
           "building_ping": "28.85坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "藍上淵"
         }
       ],
       "1F": [
@@ -2661,7 +2729,8 @@
           "building_ping": "28.85坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "許峻瑋"
         }
       ]
     }
@@ -2683,7 +2752,8 @@
           "building_ping": "25.39坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "謝國雄"
         }
       ],
       "3F": [
@@ -2694,7 +2764,8 @@
           "building_ping": "25.39坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "張芳倍"
         }
       ],
       "2F": [
@@ -2706,7 +2777,8 @@
           "note": "【7】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "蕭詠融"
         },
         {
           "name": "蕭",
@@ -2715,7 +2787,8 @@
           "building_ping": "25.39坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "蕭淑芬"
         },
         {
           "name": "蕭",
@@ -2724,7 +2797,8 @@
           "building_ping": "25.39坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "蕭淑華"
         },
         {
           "name": "王",
@@ -2733,7 +2807,8 @@
           "building_ping": "25.39坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "王淑卿"
         }
       ],
       "1F": [
@@ -2744,7 +2819,8 @@
           "building_ping": "29.30坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "康丁元"
         }
       ]
     }
@@ -2764,7 +2840,8 @@
           "note": "【6】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "李家明"
         },
         {
           "name": "李",
@@ -2774,7 +2851,8 @@
           "note": "【2】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "李家祥"
         }
       ],
       "3F": [
@@ -2786,7 +2864,8 @@
           "note": "【13】225-3F",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "柳元生"
         }
       ],
       "2F": [
@@ -2798,7 +2877,8 @@
           "note": "【3】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "蕭憲三"
         }
       ],
       "1F": [
@@ -2810,7 +2890,8 @@
           "note": "【8】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "柳金福"
         }
       ]
     }
@@ -2830,7 +2911,8 @@
           "note": "人不在了",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "葉枝昌(原馮)"
         }
       ],
       "3F": [
@@ -2841,7 +2923,8 @@
           "building_ping": "28.80坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "蘇迺文"
         }
       ],
       "2F": [
@@ -2853,7 +2936,8 @@
           "note": "【7】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "林奇民"
         }
       ],
       "1F": [
@@ -2865,7 +2949,8 @@
           "note": "【1】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "林韋丞"
         }
       ]
     }
@@ -2884,7 +2969,8 @@
           "building_ping": "28.90坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "陳柏璇"
         }
       ],
       "3F": [
@@ -2895,7 +2981,8 @@
           "building_ping": "28.90坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "曹銘麟"
         }
       ],
       "2F": [
@@ -2906,7 +2993,8 @@
           "building_ping": "24.80坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "鄭美葉"
         }
       ],
       "1F": [
@@ -2917,7 +3005,8 @@
           "building_ping": "24.80坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "呂榮達"
         }
       ]
     }
@@ -2937,7 +3026,8 @@
           "note": "【14】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "朱美雲"
         }
       ],
       "3F": [
@@ -2949,7 +3039,8 @@
           "note": "【4】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "張祐豪"
         }
       ],
       "2F": [
@@ -2961,7 +3052,8 @@
           "note": "【1】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "巫定洲"
         }
       ],
       "1F": [
@@ -2972,7 +3064,8 @@
           "building_ping": "24.80坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "羅千枝"
         },
         {
           "name": "邱",
@@ -2981,7 +3074,8 @@
           "building_ping": "24.80坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "邱仕海"
         }
       ]
     }
@@ -3001,7 +3095,8 @@
           "note": "【14】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "朱美雲"
         }
       ],
       "3F": [
@@ -3013,7 +3108,8 @@
           "note": "【4】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "張祐豪"
         }
       ],
       "2F": [
@@ -3024,7 +3120,8 @@
           "building_ping": "24.80坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "吳廣正"
         },
         {
           "name": "吳",
@@ -3033,7 +3130,8 @@
           "building_ping": "24.80坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "吳廣莉"
         },
         {
           "name": "吳",
@@ -3043,7 +3141,8 @@
           "note": "【5】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "吳玉平"
         },
         {
           "name": "吳",
@@ -3053,7 +3152,8 @@
           "note": "【12】",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "吳謝生妹"
         }
       ],
       "1F": [
@@ -3065,7 +3165,8 @@
           "note": "不住這",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "戴靜華"
         }
       ]
     }
@@ -3084,7 +3185,8 @@
           "building_ping": "31.01坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "呂長益"
         }
       ],
       "3F": [
@@ -3095,7 +3197,8 @@
           "building_ping": "26.98坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "王雅雲"
         }
       ],
       "2F": [
@@ -3106,7 +3209,8 @@
           "building_ping": "26.98坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "何旭彬"
         }
       ],
       "1F": [
@@ -3117,12 +3221,50 @@
           "building_ping": "26.98坪",
           "option": "",
           "completed": false,
-          "hasScan": false
+          "hasScan": false,
+          "full_name": "林貴英"
         }
       ]
     }
   }
 ];
+
+    
+    const AREA_C_ROAD_DATA = [{"group_name": "道路用地一（44-1、46-1 地號）", "desc": "合計面積 30 m²（約 9.08 坪）", "parcels": [{"parcel": "44-1地號", "area": "26 m² (7.87坪)", "owners": [{"name": "林春雄", "share": "1/42", "ping": "0.19坪"}, {"name": "林義士", "share": "1/9", "ping": "0.87坪"}, {"name": "林虹妤", "share": "1/36", "ping": "0.22坪"}, {"name": "林文琪", "share": "1/36", "ping": "0.22坪"}, {"name": "林頎書", "share": "1/36", "ping": "0.22坪"}, {"name": "林楊美春", "share": "1/36", "ping": "0.22坪"}, {"name": "中華民國(財政部國有財產署)", "share": "3/48", "ping": "0.49坪"}, {"name": "林宴夙", "share": "1/6", "ping": "1.31坪"}, {"name": "臺北市(臺北市政府工務局新建工程處)", "share": "1/48", "ping": "0.16坪"}, {"name": "林石美英", "share": "1/9", "ping": "0.87坪"}, {"name": "魏隆潭", "share": "1/60", "ping": "0.13坪"}, {"name": "魏隆德", "share": "1/120", "ping": "0.07坪"}, {"name": "魏曉苓", "share": "1/120", "ping": "0.07坪"}, {"name": "魏寶蓮", "share": "1/120", "ping": "0.07坪"}, {"name": "魏廷宇", "share": "1/96", "ping": "0.08坪"}, {"name": "魏廷光", "share": "1/96", "ping": "0.08坪"}, {"name": "魏士翔", "share": "1/96", "ping": "0.08坪"}, {"name": "魏浩宇", "share": "1/96", "ping": "0.08坪"}, {"name": "楊惟超", "share": "13/42", "ping": "2.43坪"}]}, {"parcel": "46-1地號", "area": "4 m² (1.21坪)", "owners": [{"name": "林春雄", "share": "1/42", "ping": "0.03坪"}, {"name": "林義士", "share": "1/9", "ping": "0.13坪"}, {"name": "林虹妤", "share": "1/36", "ping": "0.03坪"}, {"name": "林文琪", "share": "1/36", "ping": "0.03坪"}, {"name": "林頎書", "share": "1/36", "ping": "0.03坪"}, {"name": "林楊美春", "share": "1/36", "ping": "0.03坪"}, {"name": "魏隆億", "share": "1/72", "ping": "0.02坪"}, {"name": "魏隆坤", "share": "1/72", "ping": "0.02坪"}, {"name": "魏隆傳", "share": "1/72", "ping": "0.02坪"}, {"name": "林宴夙", "share": "1/6", "ping": "0.20坪"}, {"name": "中華民國(財政部國有財產署)", "share": "1/48", "ping": "0.03坪"}, {"name": "臺北市(臺北市政府工務局新建工程處)", "share": "1/48", "ping": "0.03坪"}, {"name": "林石美英", "share": "1/9", "ping": "0.13坪"}, {"name": "魏隆潭", "share": "1/60", "ping": "0.02坪"}, {"name": "魏隆德", "share": "1/120", "ping": "0.01坪"}, {"name": "魏曉苓", "share": "1/120", "ping": "0.01坪"}, {"name": "魏寶蓮", "share": "1/120", "ping": "0.01坪"}, {"name": "魏廷宇", "share": "1/96", "ping": "0.01坪"}, {"name": "魏廷光", "share": "1/96", "ping": "0.01坪"}, {"name": "魏士翔", "share": "1/96", "ping": "0.01坪"}, {"name": "魏浩宇", "share": "1/96", "ping": "0.01坪"}, {"name": "楊惟超", "share": "13/42", "ping": "0.37坪"}]}]}, {"group_name": "道路用地二（50-1、50-2、51-1、51-2、52 地號）", "desc": "合計面積 535 m²（約 161.84 坪）", "parcels": [{"parcel": "50-1地號", "area": "76 m² (22.99坪)", "owners": [{"name": "中國房屋開發股份有限公司", "share": "1/1", "ping": "22.99坪"}]}, {"parcel": "50-2地號", "area": "37 m² (11.19坪)", "owners": [{"name": "中國房屋開發股份有限公司", "share": "1/1", "ping": "11.19坪"}]}, {"parcel": "51-1地號", "area": "163 m² (49.31坪)", "owners": [{"name": "蕭文藤", "share": "533/7330", "ping": "3.59坪"}, {"name": "柳金福", "share": "66/1466", "ping": "2.22坪"}, {"name": "柳元生", "share": "66/1466", "ping": "2.22坪"}, {"name": "蕭憲三", "share": "202/1466", "ping": "6.79坪"}, {"name": "胡清美", "share": "1599/7330", "ping": "10.76坪"}, {"name": "黃寶珍", "share": "66/1466", "ping": "2.22坪"}, {"name": "林鄭德子", "share": "266/1466", "ping": "8.95坪"}, {"name": "何旭峰", "share": "89/1466", "ping": "2.99坪"}, {"name": "何旭彬", "share": "89/1466", "ping": "2.99坪"}, {"name": "周美玲", "share": "89/1466", "ping": "2.99坪"}, {"name": "蕭詠融", "share": "533/21990", "ping": "1.20坪"}, {"name": "蕭淑芬", "share": "533/21990", "ping": "1.20坪"}, {"name": "蕭淑華", "share": "533/21990", "ping": "1.20坪"}]}, {"parcel": "51-2地號", "area": "130 m² (39.33坪)", "owners": [{"name": "蕭文藤", "share": "533/7330", "ping": "2.86坪"}, {"name": "柳金福", "share": "66/1466", "ping": "1.77坪"}, {"name": "柳元生", "share": "66/1466", "ping": "1.77坪"}, {"name": "蕭憲三", "share": "202/1466", "ping": "5.42坪"}, {"name": "胡清美", "share": "1599/7330", "ping": "8.58坪"}, {"name": "黃寶珍", "share": "66/1466", "ping": "1.77坪"}, {"name": "林鄭德子", "share": "266/1466", "ping": "7.14坪"}, {"name": "何旭峰", "share": "89/1466", "ping": "2.39坪"}, {"name": "何旭彬", "share": "89/1466", "ping": "2.39坪"}, {"name": "何睿哲", "share": "89/2932", "ping": "1.19坪"}, {"name": "何宜蕙", "share": "89/2932", "ping": "1.19坪"}, {"name": "蕭淑芬", "share": "533/21990", "ping": "0.95坪"}, {"name": "蕭淑華", "share": "533/21990", "ping": "0.95坪"}, {"name": "蕭鈺霖", "share": "1066/43980", "ping": "0.95坪"}]}, {"parcel": "52地號", "area": "129 m² (39.02坪)", "owners": [{"name": "柳金福", "share": "66/1466", "ping": "1.76坪"}, {"name": "柳元生", "share": "66/1466", "ping": "1.76坪"}, {"name": "蕭憲三", "share": "202/1466", "ping": "5.38坪"}, {"name": "胡清美", "share": "1599/7330", "ping": "8.51坪"}, {"name": "黃寶珍", "share": "66/1466", "ping": "1.76坪"}, {"name": "林鄭德子", "share": "266/1466", "ping": "7.08坪"}, {"name": "何旭峰", "share": "89/1466", "ping": "2.37坪"}, {"name": "何旭彬", "share": "89/1466", "ping": "2.37坪"}, {"name": "何睿哲", "share": "89/2932", "ping": "1.18坪"}, {"name": "何宜蕙", "share": "89/2932", "ping": "1.18坪"}, {"name": "蕭淑芬", "share": "533/21990", "ping": "0.95坪"}, {"name": "蕭淑華", "share": "533/21990", "ping": "0.95坪"}, {"name": "張芳倍", "share": "533/7330", "ping": "2.84坪"}, {"name": "蕭鈺霖", "share": "533/21990", "ping": "0.95坪"}]}]}];
+
+    function renderAreaCRoadSection() {
+      const container = document.getElementById("areaCRoadContainer");
+      if (!container) return;
+      let html = "";
+      AREA_C_ROAD_DATA.forEach(grp => {
+        html += `<div class="bg-slate-900/90 rounded-xl border border-slate-700 p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+            <h3 class="text-sm font-black text-amber-300">${grp.group_name}</h3>
+            <span class="text-[11px] text-slate-400 font-bold">${grp.desc}</span>
+          </div>
+          <div class="space-y-3">`;
+        grp.parcels.forEach(p => {
+          html += `<div class="bg-slate-950/70 rounded-lg border border-slate-800 p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-black text-sky-300">📍 ${p.parcel}</span>
+              <span class="text-[11px] text-slate-400">${p.area} • 共 ${p.owners.length} 筆</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">`;
+          p.owners.forEach(o => {
+            const s = o.name[0];
+            const surnameCfg = SURNAME_CONFIG[s];
+            const textCls = surnameCfg ? surnameCfg.textClass : "surname-text-default";
+            html += `<button type="button" onclick="openVisitLogModal('${p.parcel}', '道路用地', '${o.name}', '')" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold transition flex items-center gap-1" data-surname="${s}" title="持分 ${o.share} (${o.ping})">
+              <span class="${textCls}">${o.name}</span>
+              ${o.share ? `<span class="text-[10px] text-slate-400 font-normal">(${o.share})</span>` : ""}
+            </button>`;
+          });
+          html += `</div></div>`;
+        });
+        html += `</div></div>`;
+      });
+      container.innerHTML = html;
+    }
 
     const VISIT_OPTIONS_MAP = {
       'opt1': '1. 屋主同意/會配合都更，但不願簽署意願調查表。',
@@ -3237,6 +3379,110 @@
     const IDB_STORE = 'scans';
     let surveyStore = {};
     let memoryScanCache = {}; // storeKey -> { dataUrl, fileName }
+
+    
+    function downscaleBase64Image(base64Data, maxDim = 1400, quality = 0.72) {
+      return new Promise((resolve) => {
+        if (!base64Data || base64Data.startsWith('data:application/pdf')) {
+          resolve(base64Data);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(base64Data);
+        img.src = base64Data;
+      });
+    }
+
+    async function getScanFromIDB(storeKey) {
+      try {
+        const db = await openScanIDB();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(storeKey);
+            req.onsuccess = () => resolve(req.result ? req.result.dataUrl : null);
+            req.onerror = () => resolve(null);
+          } catch(e) {
+            resolve(null);
+          }
+        });
+      } catch (err) {
+        return null;
+      }
+    }
+
+    async function getAllScansFromIDB() {
+      try {
+        const db = await openScanIDB();
+        if (!db) return [];
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => resolve([]);
+          } catch(e) {
+            resolve([]);
+          }
+        });
+      } catch (err) {
+        return [];
+      }
+    }
+
+    async function syncAllLocalScansToCloud() {
+      if (!firestoreDb) return;
+      try {
+        const allItems = await getAllScansFromIDB();
+        if (!allItems || allItems.length === 0) return;
+        let syncedCount = 0;
+        for (const item of allItems) {
+          const storeKey = item.storeKey;
+          if (!storeKey || !item.dataUrl) continue;
+          let dataUrl = item.dataUrl;
+          if (dataUrl.length > 800000) {
+            try {
+              dataUrl = await downscaleBase64Image(dataUrl, 1400, 0.72);
+            } catch(e) {}
+          }
+          const currentRec = surveyStore[storeKey] || {};
+          const uploadObj = Object.assign({}, currentRec, {
+            hasScan: true,
+            completed: currentRec.completed !== undefined ? currentRec.completed : true,
+            scanImageData: dataUrl,
+            scanFileName: item.fileName || currentRec.scanFileName || '掃描檔',
+            updatedAt: item.updatedAt || Date.now()
+          });
+          await firestoreDb.collection('beitou_mingde_surveys').doc(storeKey).set(uploadObj, { merge: true });
+          syncedCount++;
+        }
+        if (syncedCount > 0) {
+          console.log('[Cloud Sync] 已將本地 ' + syncedCount + ' 筆掃描檔自動推播至 Firebase 雲端！');
+        }
+      } catch (err) {
+        console.warn('同步本地掃描檔至雲端失敗：', err);
+      }
+    }
 
     function openScanIDB() {
       return new Promise((resolve) => {
@@ -3392,6 +3638,7 @@
 
         renderTableAreaA();
         renderTableAreaB();
+      if (typeof renderAreaCRoadSection === "function") renderAreaCRoadSection();
         updateTotalStats();
         renderMobileFloorCards(currentMobileBuilding);
       renderAllVisitLogsTable();
@@ -3547,6 +3794,7 @@
 
       renderTableAreaA();
       renderTableAreaB();
+      if (typeof renderAreaCRoadSection === "function") renderAreaCRoadSection();
       updateTotalStats();
       renderMobileFloorCards(currentMobileBuilding);
       renderAllVisitLogsTable();
@@ -3596,6 +3844,7 @@
 
       renderTableAreaA();
       renderTableAreaB();
+      if (typeof renderAreaCRoadSection === "function") renderAreaCRoadSection();
       updateTotalStats();
       renderMobileFloorCards(currentMobileBuilding);
       renderAllVisitLogsTable();
@@ -3640,6 +3889,35 @@
         }
       }
 
+      // 若本地尚未快取，但雲端有連線，現場向 Firestore 即時拉取
+      if ((!data || !data.scan_image) && firestoreDb) {
+        const fullKey = getOwnerKey(unitKey, ownerName, ownerId);
+        const shortKey = `${unitKey}_${(ownerName || '').trim()}`;
+        try {
+          let docSnap = await firestoreDb.collection('beitou_mingde_surveys').doc(fullKey).get();
+          if (!docSnap.exists) {
+            docSnap = await firestoreDb.collection('beitou_mingde_surveys').doc(shortKey).get();
+          }
+          if (docSnap.exists) {
+            const dData = docSnap.data();
+            if (dData && dData.scanImageData) {
+              const matchedKey = docSnap.id;
+              memoryScanCache[matchedKey] = { dataUrl: dData.scanImageData, fileName: dData.scanFileName || '掃描檔' };
+              await saveScanToIDB(matchedKey, dData.scanImageData, dData.scanFileName || '掃描檔');
+              if (!surveyStore[matchedKey]) surveyStore[matchedKey] = dData;
+              surveyStore[matchedKey].hasScan = true;
+              data = {
+                scan_image: dData.scanImageData,
+                scan_filename: dData.scanFileName || `${unitKey}_掃描原檔.png`,
+                title: `${unitKey.replace('_', ' ')} • ${ownerName}${ownerId || ''}`,
+                meta: `已完成調查 ｜ 檔案：${dData.scanFileName || '掃描檔'}`
+              };
+            }
+          }
+        } catch(e) {
+          console.warn('向 Firestore 即時撈取掃描檔失敗：', e);
+        }
+      }
       if (!data || !data.scan_image) {
         if (confirm(`【${unitKey.replace('_', ' ')} • ${(ownerName || '')}${(ownerId || '')}】目前尚未上載掃描檔。\n\n是否立即開啟上載視窗，為此所有權人上傳紙本掃描檔？`)) {
           openScanUploadModal(unitKey, ownerName, ownerId);
@@ -3820,14 +4098,14 @@
         scanRow.classList.remove('hidden');
         scanStatusText.innerText = `已上載掃描檔 (${scan.scan_filename || '.png'})`;
         scanActionBtns.innerHTML = `
-          <button type="button" onclick="closeVisitLogModal(); openScanUploadModal('${currentVlUnitKey}', '${currentVlOwner}', '${currentVlDisplayId}')" class="px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition">
-            📤 重新上載
+          <button type="button" onclick="closeVisitLogModal(); openScanUploadModal('${currentVlUnitKey}', '${currentVlOwner}', '${currentVlDisplayId}')" class="w-9 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold inline-flex items-center justify-center text-sm shadow-2xs transition" title="重新上載">
+            📤
           </button>
-          <button type="button" onclick="handleViewScanFromVisitModal()" class="px-3 py-1 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black shadow-xs transition">
-            📄 查看
+          <button type="button" onclick="handleViewScanFromVisitModal()" class="w-9 h-9 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black inline-flex items-center justify-center text-sm shadow-xs transition" title="查看掃描檔">
+            📄
           </button>
-          <button type="button" onclick="deleteScanFromCurrentOwner()" class="px-2.5 py-1 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-700 font-bold transition cursor-pointer" title="移除此戶已綁定的掃描檔">
-            🗑️ 移除掃描檔
+          <button type="button" onclick="deleteScanFromCurrentOwner()" class="w-9 h-9 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-700 font-bold inline-flex items-center justify-center text-sm transition cursor-pointer" title="移除此戶已綁定的掃描檔">
+            🗑️
           </button>
         `;
       } else {
@@ -3921,6 +4199,7 @@
 
       renderTableAreaA();
       renderTableAreaB();
+      if (typeof renderAreaCRoadSection === "function") renderAreaCRoadSection();
       updateTotalStats();
       renderMobileFloorCards(currentMobileBuilding);
       renderAllVisitLogsTable();
@@ -4013,7 +4292,7 @@
           inner += `
             <div class="text-[12px] px-1.5 py-1.5 mb-1.5 last:mb-0 flex flex-col items-center justify-center rounded-lg border ${rowBg}" data-surname="${s}" onclick="event.stopPropagation(); openVisitLogModal('${building}', '${floor}', '${o.name}', '${st.displayId}')">
               <div class="font-black leading-tight whitespace-nowrap text-center">
-                <span class="${textCls}">${o.name}${st.displayId}</span>
+                <span class="${textCls}">${o.full_name || o.name} ${st.displayId}</span>
               </div>
               <div class="flex items-center justify-center gap-1.5 mt-1">
                 ${actionBtns}
@@ -4051,7 +4330,7 @@
 
         let inner = `
           <div class="font-black text-[12px] leading-tight whitespace-nowrap text-center">
-            <span class="${textCls}">${o.name}${st.displayId}</span>
+            <span class="${textCls}">${o.full_name || o.name} ${st.displayId}</span>
           </div>
           <div class="flex items-center justify-center gap-1.5 mt-1">
             ${actionBtns}
@@ -4117,7 +4396,7 @@
         card.innerHTML = `
           <div class="space-y-1">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-black text-[13px]"><span class="text-slate-400 mr-1">${idx + 1}.</span><span class="${textCls}">${o.name}${st.displayId}</span></span>
+              <span class="font-black text-[13px]"><span class="text-slate-400 mr-1">${idx + 1}.</span><span class="${textCls}">${o.full_name || o.name} ${st.displayId}</span></span>
               ${st.completed ? `<span class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-600 text-white font-black">已完成調查</span>` : ''}
               ${logs.length > 0 ? `<span class="px-2 py-0.2 rounded-full text-[10px] bg-indigo-950 text-indigo-300 border border-indigo-700 font-bold">📝 訪談${logs.length}次</span>` : ''}
             </div>
@@ -4538,11 +4817,8 @@
         surveyStore[storeKey].hasScan = true;
         surveyStore[storeKey].completed = true;
         surveyStore[storeKey].option = optionCode;
-        if (currentUploadedScanDataUrl.length < 200000) {
-          surveyStore[storeKey].scanImageData = currentUploadedScanDataUrl;
-        } else {
-          delete surveyStore[storeKey].scanImageData;
-        }
+        // 圖檔本體交由 memoryScanCache、IndexedDB 與 syncStoreKeyToCloud 專屬上載至 Firestore
+        surveyStore[storeKey].scanImageData = currentUploadedScanDataUrl;
         surveyStore[storeKey].scanFileName = currentUploadedScanFileName;
         surveyStore[storeKey].signerName = signerNote || `${ownerName}${displayId}`;
 
@@ -4565,6 +4841,7 @@
         // 5. 立即重新渲染各區畫面
         renderTableAreaA();
         renderTableAreaB();
+      if (typeof renderAreaCRoadSection === "function") renderAreaCRoadSection();
         updateTotalStats();
         renderMobileFloorCards(currentMobileBuilding);
       renderAllVisitLogsTable();
@@ -4772,6 +5049,7 @@
         firestoreDb = firebase.firestore();
         updateCloudStatusUI(true, cfg.projectId);
         startFirestoreSyncListener();
+        syncAllLocalScansToCloud();
       } catch (err) {
         console.error('Firebase 自動連線失敗：', err);
         updateCloudStatusUI(false);
@@ -4853,6 +5131,7 @@
           saveSurveyStore();
           renderTableAreaA();
           renderTableAreaB();
+      if (typeof renderAreaCRoadSection === "function") renderAreaCRoadSection();
           updateTotalStats();
           renderMobileFloorCards(currentMobileBuilding);
       renderAllVisitLogsTable();
@@ -4862,15 +5141,33 @@
       });
     }
 
-    function syncStoreKeyToCloud(storeKey) {
+    async function syncStoreKeyToCloud(storeKey) {
       if (!firestoreDb || !surveyStore[storeKey]) return;
       try {
         const dataToUpload = Object.assign({}, surveyStore[storeKey]);
-        // 經 Canvas 壓縮後通常在 200KB 左右，800KB 以內均能完整上載至 Firestore 雲端跨裝置同步！
-        if (dataToUpload.scanImageData && dataToUpload.scanImageData.length > 800000) {
-          delete dataToUpload.scanImageData;
+        // 若雲端需要掃描圖檔，自動從記憶體或 IndexedDB 撈取
+        if (!dataToUpload.scanImageData && (dataToUpload.hasScan || memoryScanCache[storeKey])) {
+          const cached = memoryScanCache[storeKey];
+          let img = cached ? cached.dataUrl : null;
+          if (!img && typeof getScanFromIDB === 'function') {
+            img = await getScanFromIDB(storeKey);
+          }
+          if (img) {
+            dataToUpload.scanImageData = img;
+            if (!dataToUpload.scanFileName && cached && cached.fileName) {
+              dataToUpload.scanFileName = cached.fileName;
+            }
+          }
         }
-        firestoreDb.collection('beitou_mingde_surveys').doc(storeKey).set(dataToUpload);
+        // 經 Canvas 壓縮後通常在 150KB 左右，800KB 以內均能完整上載至 Firestore 雲端跨裝置同步！
+        if (dataToUpload.scanImageData && dataToUpload.scanImageData.length > 800000) {
+          try {
+            dataToUpload.scanImageData = await downscaleBase64Image(dataToUpload.scanImageData, 1400, 0.72);
+          } catch(e) {
+            delete dataToUpload.scanImageData;
+          }
+        }
+        await firestoreDb.collection('beitou_mingde_surveys').doc(storeKey).set(dataToUpload, { merge: true });
       } catch (err) {
         console.warn('同步至 Firestore 失敗：', err);
       }
@@ -4893,17 +5190,20 @@
 
     function switchViewMode(mode) {
       const mobileSec = document.getElementById('mobileCardsSection');
+      const towerSec = document.getElementById('towerTablesSection');
       const btnTower = document.getElementById('btnModeTower');
       const btnCards = document.getElementById('btnModeMobileCards');
       if (mode === 'cards') {
         if (mobileSec) mobileSec.classList.remove('hidden');
+        if (towerSec) towerSec.classList.add('hidden');
         if (btnCards) btnCards.className = 'px-3 py-1.5 rounded-lg bg-indigo-600 text-white shadow-xs transition flex items-center gap-1';
         if (btnTower) btnTower.className = 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition flex items-center gap-1';
         renderMobileBuildingChips();
         renderMobileFloorCards(currentMobileBuilding);
-      renderAllVisitLogsTable();
+        renderAllVisitLogsTable();
       } else {
         if (mobileSec) mobileSec.classList.add('hidden');
+        if (towerSec) towerSec.classList.remove('hidden');
         if (btnTower) btnTower.className = 'px-3 py-1.5 rounded-lg bg-indigo-600 text-white shadow-xs transition flex items-center gap-1';
         if (btnCards) btnCards.className = 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition flex items-center gap-1';
       }
@@ -4976,7 +5276,7 @@
           rowsHtml += `
             <div class="p-3 rounded-xl border ${rowBg} flex items-center justify-between gap-2 mb-2 last:mb-0 shadow-2xs" onclick="event.stopPropagation(); openVisitLogModal('${bData.building}', '${fl}', '${o.name}', '${st.displayId}')">
               <div class="flex flex-col items-start gap-1">
-                <span class="text-[14px] font-black leading-tight tracking-wide"><span class="${textCls}">${o.name}${st.displayId}</span></span>
+                <span class="text-[14px] font-black leading-tight tracking-wide"><span class="${textCls}">${o.full_name || o.name} ${st.displayId}</span></span>
                 ${st.completed ? `<span class="text-[11px] font-black text-emerald-300 bg-emerald-950/80 border border-emerald-600/70 px-2 py-0.5 rounded-full">已完成調查</span>` : ''}
                 ${st.option === 'opt1' ? `<span class="text-[11px] font-black text-blue-200 bg-blue-950/80 border border-blue-600/70 px-2 py-0.5 rounded-full">同意(未簽)</span>` : ''}
               </div>
@@ -5210,6 +5510,7 @@
       renderSurnameFilterChips();
       renderTableAreaA();
       renderTableAreaB();
+      if (typeof renderAreaCRoadSection === "function") renderAreaCRoadSection();
       updateTotalStats();
       initScanDropZone();
       initFirebaseCloud();
