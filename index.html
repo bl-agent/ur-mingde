@@ -369,9 +369,14 @@
         <span class="text-sm font-black text-slate-100 flex items-center gap-1.5">
           <span>👥</span> 同姓氏家族關聯標記
         </span>
-        <button type="button" onclick="clearSurnameFilter()" class="text-xs text-indigo-400 hover:text-indigo-300 font-bold underline cursor-pointer">
-          清除篩選 (顯示全部)
-        </button>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="btnDualRoadFilter" onclick="toggleDualRoadFilter()" class="px-3 py-1.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/70 text-xs font-black transition flex items-center gap-1.5 shadow-xs cursor-pointer" title="高亮顯示同時持有建物與道路用地的 11 位關鍵地主">
+            <span>🛣️</span> 雙重持分（建物＋道路）11人
+          </button>
+          <button type="button" onclick="clearSurnameFilter()" class="text-xs text-indigo-400 hover:text-indigo-300 font-bold underline cursor-pointer">
+            清除篩選 (顯示全部)
+          </button>
+        </div>
       </div>
 
       <!-- 快速篩選按鈕列 (3 行顯示，大按鈕) -->
@@ -3230,12 +3235,40 @@
 ];
 
     
+        const DUAL_ROAD_OWNERS = {"蕭憲三": {"parcels": "51-1、51-2、52", "share": "202/1466", "ping": "17.59坪", "doors": "明德路217號1F、225號3F、2弄12號2F"}, "何旭峰": {"parcels": "51-1、51-2、52", "share": "89/1466", "ping": "7.75坪", "doors": "明德路221號4F"}, "何旭彬": {"parcels": "51-1、51-2、52", "share": "89/1466", "ping": "7.75坪", "doors": "2弄2號2F"}, "柳金福": {"parcels": "51-1、51-2、52", "share": "66/1466", "ping": "5.75坪", "doors": "明德路225號4F、2弄12號1F"}, "柳元生": {"parcels": "51-1、51-2、52", "share": "66/1466", "ping": "5.75坪", "doors": "明德路225號2F、2弄12號3F"}, "黃寶珍": {"parcels": "51-1、51-2、52", "share": "66/1466", "ping": "5.75坪", "doors": "明德路225號1F"}, "蕭淑芬": {"parcels": "51-1、51-2、52", "share": "533/21990", "ping": "3.09坪", "doors": "2弄14號2F(共有)"}, "蕭淑華": {"parcels": "51-1、51-2、52", "share": "533/21990", "ping": "3.09坪", "doors": "2弄14號2F(共有)"}, "周美玲": {"parcels": "51-1", "share": "89/1466", "ping": "2.99坪", "doors": "明德路221號1F"}, "張芳倍": {"parcels": "52", "share": "533/7330", "ping": "2.84坪", "doors": "2弄14號3F"}, "蕭詠融": {"parcels": "51-1", "share": "533/21990", "ping": "1.20坪", "doors": "2弄14號2F(共有)"}};
+    let dualRoadFilterActive = false;
     const AREA_C_ROAD_DATA = [{"group_name": "道路用地一（44-1、46-1 地號）", "desc": "合計面積 30 m²（約 9.08 坪）", "parcels": [{"parcel": "44-1地號", "area": "26 m² (7.87坪)", "owners": [{"name": "林春雄", "share": "1/42", "ping": "0.19坪"}, {"name": "林義士", "share": "1/9", "ping": "0.87坪"}, {"name": "林虹妤", "share": "1/36", "ping": "0.22坪"}, {"name": "林文琪", "share": "1/36", "ping": "0.22坪"}, {"name": "林頎書", "share": "1/36", "ping": "0.22坪"}, {"name": "林楊美春", "share": "1/36", "ping": "0.22坪"}, {"name": "中華民國(財政部國有財產署)", "share": "3/48", "ping": "0.49坪"}, {"name": "林宴夙", "share": "1/6", "ping": "1.31坪"}, {"name": "臺北市(臺北市政府工務局新建工程處)", "share": "1/48", "ping": "0.16坪"}, {"name": "林石美英", "share": "1/9", "ping": "0.87坪"}, {"name": "魏隆潭", "share": "1/60", "ping": "0.13坪"}, {"name": "魏隆德", "share": "1/120", "ping": "0.07坪"}, {"name": "魏曉苓", "share": "1/120", "ping": "0.07坪"}, {"name": "魏寶蓮", "share": "1/120", "ping": "0.07坪"}, {"name": "魏廷宇", "share": "1/96", "ping": "0.08坪"}, {"name": "魏廷光", "share": "1/96", "ping": "0.08坪"}, {"name": "魏士翔", "share": "1/96", "ping": "0.08坪"}, {"name": "魏浩宇", "share": "1/96", "ping": "0.08坪"}, {"name": "楊惟超", "share": "13/42", "ping": "2.43坪"}]}, {"parcel": "46-1地號", "area": "4 m² (1.21坪)", "owners": [{"name": "林春雄", "share": "1/42", "ping": "0.03坪"}, {"name": "林義士", "share": "1/9", "ping": "0.13坪"}, {"name": "林虹妤", "share": "1/36", "ping": "0.03坪"}, {"name": "林文琪", "share": "1/36", "ping": "0.03坪"}, {"name": "林頎書", "share": "1/36", "ping": "0.03坪"}, {"name": "林楊美春", "share": "1/36", "ping": "0.03坪"}, {"name": "魏隆億", "share": "1/72", "ping": "0.02坪"}, {"name": "魏隆坤", "share": "1/72", "ping": "0.02坪"}, {"name": "魏隆傳", "share": "1/72", "ping": "0.02坪"}, {"name": "林宴夙", "share": "1/6", "ping": "0.20坪"}, {"name": "中華民國(財政部國有財產署)", "share": "1/48", "ping": "0.03坪"}, {"name": "臺北市(臺北市政府工務局新建工程處)", "share": "1/48", "ping": "0.03坪"}, {"name": "林石美英", "share": "1/9", "ping": "0.13坪"}, {"name": "魏隆潭", "share": "1/60", "ping": "0.02坪"}, {"name": "魏隆德", "share": "1/120", "ping": "0.01坪"}, {"name": "魏曉苓", "share": "1/120", "ping": "0.01坪"}, {"name": "魏寶蓮", "share": "1/120", "ping": "0.01坪"}, {"name": "魏廷宇", "share": "1/96", "ping": "0.01坪"}, {"name": "魏廷光", "share": "1/96", "ping": "0.01坪"}, {"name": "魏士翔", "share": "1/96", "ping": "0.01坪"}, {"name": "魏浩宇", "share": "1/96", "ping": "0.01坪"}, {"name": "楊惟超", "share": "13/42", "ping": "0.37坪"}]}]}, {"group_name": "道路用地二（50-1、50-2、51-1、51-2、52 地號）", "desc": "合計面積 535 m²（約 161.84 坪）", "parcels": [{"parcel": "50-1地號", "area": "76 m² (22.99坪)", "owners": [{"name": "中國房屋開發股份有限公司", "share": "1/1", "ping": "22.99坪"}]}, {"parcel": "50-2地號", "area": "37 m² (11.19坪)", "owners": [{"name": "中國房屋開發股份有限公司", "share": "1/1", "ping": "11.19坪"}]}, {"parcel": "51-1地號", "area": "163 m² (49.31坪)", "owners": [{"name": "蕭文藤", "share": "533/7330", "ping": "3.59坪"}, {"name": "柳金福", "share": "66/1466", "ping": "2.22坪"}, {"name": "柳元生", "share": "66/1466", "ping": "2.22坪"}, {"name": "蕭憲三", "share": "202/1466", "ping": "6.79坪"}, {"name": "胡清美", "share": "1599/7330", "ping": "10.76坪"}, {"name": "黃寶珍", "share": "66/1466", "ping": "2.22坪"}, {"name": "林鄭德子", "share": "266/1466", "ping": "8.95坪"}, {"name": "何旭峰", "share": "89/1466", "ping": "2.99坪"}, {"name": "何旭彬", "share": "89/1466", "ping": "2.99坪"}, {"name": "周美玲", "share": "89/1466", "ping": "2.99坪"}, {"name": "蕭詠融", "share": "533/21990", "ping": "1.20坪"}, {"name": "蕭淑芬", "share": "533/21990", "ping": "1.20坪"}, {"name": "蕭淑華", "share": "533/21990", "ping": "1.20坪"}]}, {"parcel": "51-2地號", "area": "130 m² (39.33坪)", "owners": [{"name": "蕭文藤", "share": "533/7330", "ping": "2.86坪"}, {"name": "柳金福", "share": "66/1466", "ping": "1.77坪"}, {"name": "柳元生", "share": "66/1466", "ping": "1.77坪"}, {"name": "蕭憲三", "share": "202/1466", "ping": "5.42坪"}, {"name": "胡清美", "share": "1599/7330", "ping": "8.58坪"}, {"name": "黃寶珍", "share": "66/1466", "ping": "1.77坪"}, {"name": "林鄭德子", "share": "266/1466", "ping": "7.14坪"}, {"name": "何旭峰", "share": "89/1466", "ping": "2.39坪"}, {"name": "何旭彬", "share": "89/1466", "ping": "2.39坪"}, {"name": "何睿哲", "share": "89/2932", "ping": "1.19坪"}, {"name": "何宜蕙", "share": "89/2932", "ping": "1.19坪"}, {"name": "蕭淑芬", "share": "533/21990", "ping": "0.95坪"}, {"name": "蕭淑華", "share": "533/21990", "ping": "0.95坪"}, {"name": "蕭鈺霖", "share": "1066/43980", "ping": "0.95坪"}]}, {"parcel": "52地號", "area": "129 m² (39.02坪)", "owners": [{"name": "柳金福", "share": "66/1466", "ping": "1.76坪"}, {"name": "柳元生", "share": "66/1466", "ping": "1.76坪"}, {"name": "蕭憲三", "share": "202/1466", "ping": "5.38坪"}, {"name": "胡清美", "share": "1599/7330", "ping": "8.51坪"}, {"name": "黃寶珍", "share": "66/1466", "ping": "1.76坪"}, {"name": "林鄭德子", "share": "266/1466", "ping": "7.08坪"}, {"name": "何旭峰", "share": "89/1466", "ping": "2.37坪"}, {"name": "何旭彬", "share": "89/1466", "ping": "2.37坪"}, {"name": "何睿哲", "share": "89/2932", "ping": "1.18坪"}, {"name": "何宜蕙", "share": "89/2932", "ping": "1.18坪"}, {"name": "蕭淑芬", "share": "533/21990", "ping": "0.95坪"}, {"name": "蕭淑華", "share": "533/21990", "ping": "0.95坪"}, {"name": "張芳倍", "share": "533/7330", "ping": "2.84坪"}, {"name": "蕭鈺霖", "share": "533/21990", "ping": "0.95坪"}]}]}];
 
     function renderAreaCRoadSection() {
       const container = document.getElementById("areaCRoadContainer");
       if (!container) return;
-      let html = "";
+
+      // 雙重持分（同時持有建物＋道路用地）11 位地主摘要卡
+      let dualRowsHtml = "";
+      Object.entries(DUAL_ROAD_OWNERS).forEach(([name, info]) => {
+        const s = name[0];
+        const surnameCfg = SURNAME_CONFIG[s];
+        const textCls = surnameCfg ? surnameCfg.textClass : "surname-text-default";
+        dualRowsHtml += `<div class="p-2.5 rounded-lg bg-slate-950/90 border border-amber-500/50 flex flex-col justify-between gap-1 text-xs" data-surname="${s}" data-dual-road="1">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-black ${textCls} text-sm">${name}</span>
+            <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-black text-[10px]">🛣️ ${info.ping}</span>
+          </div>
+          <div class="text-[11px] text-sky-300 font-bold">🏠 ${info.doors}</div>
+          <div class="text-[10px] text-slate-400">道路：${info.parcels} 地號（持分 ${info.share}）</div>
+        </div>`;
+      });
+
+      let html = `<div class="lg:col-span-2 bg-amber-950/25 rounded-xl border border-amber-600/60 p-4 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2 border-b border-amber-700/50 pb-2">
+          <h3 class="text-sm font-black text-amber-300 flex items-center gap-1.5">
+            <span>⭐</span> 同時持有「建物＋道路用地」關鍵地主總覽（共 11 人 • 道路合計 63.55 坪）
+          </h3>
+          <span class="text-[11px] text-amber-200/80 font-bold">全數集中於 51-1、51-2、52 地號（含 225號整棟與 2弄12號 1F–3F）</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">${dualRowsHtml}</div>
+      </div>`;
+
       AREA_C_ROAD_DATA.forEach(grp => {
         html += `<div class="bg-slate-900/90 rounded-xl border border-slate-700 p-4 space-y-3">
           <div class="flex items-center justify-between border-b border-slate-700 pb-2">
@@ -3254,7 +3287,15 @@
             const s = o.name[0];
             const surnameCfg = SURNAME_CONFIG[s];
             const textCls = surnameCfg ? surnameCfg.textClass : "surname-text-default";
-            html += `<button type="button" onclick="openVisitLogModal('${p.parcel}', '道路用地', '${o.name}', '')" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold transition flex items-center gap-1" data-surname="${s}" title="持分 ${o.share} (${o.ping})">
+            const dualInfo = DUAL_ROAD_OWNERS[o.name];
+            const btnStyle = dualInfo
+              ? "bg-amber-950/80 hover:bg-amber-900 border-amber-500/80 ring-1 ring-amber-500/40"
+              : "bg-slate-800 hover:bg-slate-700 border-slate-700";
+            const titleText = dualInfo
+              ? `⭐ 雙重持分地主｜建物：${dualInfo.doors}｜本筆道路持分 ${o.share} (${o.ping})`
+              : `持分 ${o.share} (${o.ping})`;
+            html += `<button type="button" onclick="openVisitLogModal('${p.parcel}', '道路用地', '${o.name}', '')" class="px-2 py-1 rounded-md border text-[11px] font-bold transition flex items-center gap-1 ${btnStyle}" data-surname="${s}" data-dual-road="${dualInfo ? '1' : '0'}" title="${titleText}">
+              ${dualInfo ? `<span class="text-[10px]">🏠</span>` : ""}
               <span class="${textCls}">${o.name}</span>
               ${o.share ? `<span class="text-[10px] text-slate-400 font-normal">(${o.share})</span>` : ""}
             </button>`;
@@ -3339,7 +3380,25 @@
       container.innerHTML = html;
     }
 
+    function toggleDualRoadFilter() {
+      dualRoadFilterActive = !dualRoadFilterActive;
+      if (dualRoadFilterActive) {
+        currentActiveSurnameFilter = '';
+      }
+      const btn = document.getElementById('btnDualRoadFilter');
+      if (btn) {
+        btn.className = dualRoadFilterActive
+          ? 'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 border border-amber-300 text-xs font-black transition flex items-center gap-1.5 shadow-md ring-2 ring-amber-300 cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/70 text-xs font-black transition flex items-center gap-1.5 shadow-xs cursor-pointer';
+      }
+      renderSurnameFilterChips();
+      applySurnameHighlight();
+    }
+
     function toggleSurnameFilter(surname) {
+      dualRoadFilterActive = false;
+      const btn = document.getElementById('btnDualRoadFilter');
+      if (btn) btn.className = 'px-3 py-1.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/70 text-xs font-black transition flex items-center gap-1.5 shadow-xs cursor-pointer';
       if (currentActiveSurnameFilter === surname) {
         currentActiveSurnameFilter = '';
       } else {
@@ -3351,6 +3410,9 @@
 
     function clearSurnameFilter() {
       currentActiveSurnameFilter = '';
+      dualRoadFilterActive = false;
+      const btn = document.getElementById('btnDualRoadFilter');
+      if (btn) btn.className = 'px-3 py-1.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-500/70 text-xs font-black transition flex items-center gap-1.5 shadow-xs cursor-pointer';
       renderSurnameFilterChips();
       applySurnameHighlight();
     }
@@ -3359,7 +3421,16 @@
       const els = document.querySelectorAll('[data-surname]');
       els.forEach(el => {
         const s = el.getAttribute('data-surname');
-        if (!currentActiveSurnameFilter) {
+        const isDual = el.getAttribute('data-dual-road') === '1';
+        if (dualRoadFilterActive) {
+          if (isDual) {
+            el.classList.add('surname-highlight-ring');
+            el.classList.remove('surname-dimmed');
+          } else {
+            el.classList.remove('surname-highlight-ring');
+            el.classList.add('surname-dimmed');
+          }
+        } else if (!currentActiveSurnameFilter) {
           el.classList.remove('surname-highlight-ring', 'surname-dimmed');
         } else if (s === currentActiveSurnameFilter) {
           el.classList.add('surname-highlight-ring');
@@ -4289,11 +4360,14 @@
           const hasUnsignedOption = (st.option === 'opt1' || st.option === 'opt3');
           const actionBtns = renderOwnerActionButtonsHtml(unitKey, o.name, st.displayId, st.hasScan);
 
+          const dualInfo = DUAL_ROAD_OWNERS[o.full_name || o.name];
+          const dualBadge = dualInfo ? `<div class="text-[9px] font-black text-amber-300 bg-amber-950/90 border border-amber-500/70 rounded px-1 mt-0.5 leading-tight whitespace-nowrap" title="同時持有道路用地：${dualInfo.parcels} 地號（持分 ${dualInfo.share}，共 ${dualInfo.ping}）">🛣️ 含道路 ${dualInfo.ping}</div>` : '';
           inner += `
-            <div class="text-[12px] px-1.5 py-1.5 mb-1.5 last:mb-0 flex flex-col items-center justify-center rounded-lg border ${rowBg}" data-surname="${s}" onclick="event.stopPropagation(); openVisitLogModal('${building}', '${floor}', '${o.name}', '${st.displayId}')">
+            <div class="text-[12px] px-1.5 py-1.5 mb-1.5 last:mb-0 flex flex-col items-center justify-center rounded-lg border ${rowBg}" data-surname="${s}" data-dual-road="${dualInfo ? '1' : '0'}" onclick="event.stopPropagation(); openVisitLogModal('${building}', '${floor}', '${o.name}', '${st.displayId}')">
               <div class="font-black leading-tight whitespace-nowrap text-center">
                 <span class="${textCls}">${o.full_name || o.name} ${st.displayId}</span>
               </div>
+              ${dualBadge}
               <div class="flex items-center justify-center gap-1.5 mt-1">
                 ${actionBtns}
               </div>
@@ -4328,10 +4402,14 @@
         const hasUnsignedOption = (st.option === 'opt1' || st.option === 'opt3');
         const actionBtns = renderOwnerActionButtonsHtml(unitKey, o.name, st.displayId, st.hasScan);
 
+        const dualInfo = DUAL_ROAD_OWNERS[o.full_name || o.name];
+        const dualBadge = dualInfo ? `<div class="text-[10px] font-black text-amber-300 bg-amber-950/90 border border-amber-500/70 rounded px-1.5 py-0.5 mt-0.5 inline-block leading-tight whitespace-nowrap" title="同時持有道路用地：${dualInfo.parcels} 地號（持分 ${dualInfo.share}，共 ${dualInfo.ping}）">🛣️ 含道路 ${dualInfo.ping}</div>` : '';
+
         let inner = `
           <div class="font-black text-[12px] leading-tight whitespace-nowrap text-center">
             <span class="${textCls}">${o.full_name || o.name} ${st.displayId}</span>
           </div>
+          ${dualBadge}
           <div class="flex items-center justify-center gap-1.5 mt-1">
             ${actionBtns}
           </div>
@@ -4342,6 +4420,7 @@
 
         return `<td class="p-2 border border-slate-300 ${cellBg} cursor-pointer hover:shadow-md hover:ring-2 hover:ring-indigo-400 transition-all select-none align-middle"
                     data-surname="${s}"
+                    data-dual-road="${dualInfo ? '1' : '0'}"
                     onclick="handleUnitClick('${building}', '${floor}')"
                     title="點擊選擇 ${building} ${floor} 拜訪結果">
           ${inner}
@@ -5277,6 +5356,7 @@
             <div class="p-3 rounded-xl border ${rowBg} flex items-center justify-between gap-2 mb-2 last:mb-0 shadow-2xs" onclick="event.stopPropagation(); openVisitLogModal('${bData.building}', '${fl}', '${o.name}', '${st.displayId}')">
               <div class="flex flex-col items-start gap-1">
                 <span class="text-[14px] font-black leading-tight tracking-wide"><span class="${textCls}">${o.full_name || o.name} ${st.displayId}</span></span>
+                ${DUAL_ROAD_OWNERS[o.full_name || o.name] ? `<span class="text-[10px] font-black text-amber-300 bg-amber-950/90 border border-amber-500/70 px-2 py-0.5 rounded-full">🛣️ 含道路 ${DUAL_ROAD_OWNERS[o.full_name || o.name].ping}（${DUAL_ROAD_OWNERS[o.full_name || o.name].parcels}地號）</span>` : ''}
                 ${st.completed ? `<span class="text-[11px] font-black text-emerald-300 bg-emerald-950/80 border border-emerald-600/70 px-2 py-0.5 rounded-full">已完成調查</span>` : ''}
                 ${st.option === 'opt1' ? `<span class="text-[11px] font-black text-blue-200 bg-blue-950/80 border border-blue-600/70 px-2 py-0.5 rounded-full">同意(未簽)</span>` : ''}
               </div>

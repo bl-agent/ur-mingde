@@ -119,6 +119,7 @@
             <button type="button" onclick="filterPickerArea('A')" id="pickerFilterA" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-white">A區臨路</button>
             <button type="button" onclick="filterPickerArea('B')" id="pickerFilterB" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-white">B區靜巷</button>
             <button type="button" onclick="filterPickerArea('C')" id="pickerFilterC" class="px-2 py-0.5 rounded bg-slate-800 text-amber-300 hover:text-white">C區道路</button>
+            <button type="button" onclick="filterPickerArea('DUAL')" id="pickerFilterDual" class="px-2 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-600/60 hover:bg-amber-900 font-bold" title="同時持有建物與道路用地(11人)">⭐雙重(11)</button>
           </div>
           <button type="button" onclick="addAllFilteredToCanvas()" class="text-amber-400 hover:text-amber-300 font-bold hover:underline">
             ⚡ 全部放進畫布
@@ -477,6 +478,8 @@
       bA.className = area === 'A' ? 'px-2 py-0.5 rounded bg-indigo-600 text-white font-bold' : 'px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-white';
       bB.className = area === 'B' ? 'px-2 py-0.5 rounded bg-indigo-600 text-white font-bold' : 'px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-white';
       if (bC) bC.className = area === 'C' ? 'px-2 py-0.5 rounded bg-amber-600 text-white font-bold' : 'px-2 py-0.5 rounded bg-slate-800 text-amber-300 hover:text-white';
+      const bDual = document.getElementById('pickerFilterDual');
+      if (bDual) bDual.className = area === 'DUAL' ? 'px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black' : 'px-2 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-600/60 hover:bg-amber-900 font-bold';
       renderLandownerPickerList();
     }
 
@@ -490,7 +493,10 @@
 
       const filtered = PREBUILT_LANDOWNERS.filter(o => {
         if (!o.name || o.name.includes('$') || o.doors.some(d => d.includes('$'))) return false;
-        if (pickerAreaFilter !== 'ALL' && !(o.areas ? o.areas.includes(pickerAreaFilter) : o.area === pickerAreaFilter)) return false;
+        if (pickerAreaFilter === 'DUAL') {
+          const arr = o.areas || [o.area];
+          if (!(arr.includes('C') && (arr.includes('A') || arr.includes('B')))) return false;
+        } else if (pickerAreaFilter !== 'ALL' && !(o.areas ? o.areas.includes(pickerAreaFilter) : o.area === pickerAreaFilter)) return false;
         if (search) {
           const str = (o.name + ' ' + (o.id_code || '') + ' ' + o.doors.join(' ')).toLowerCase();
           if (!str.includes(search)) return false;
@@ -562,7 +568,10 @@
       const search = (document.getElementById('pickerSearchInput').value || '').trim().toLowerCase();
       const filtered = PREBUILT_LANDOWNERS.filter(o => {
         if (!o.name || o.name.includes('$') || o.doors.some(d => d.includes('$'))) return false;
-        if (pickerAreaFilter !== 'ALL' && !(o.areas ? o.areas.includes(pickerAreaFilter) : o.area === pickerAreaFilter)) return false;
+        if (pickerAreaFilter === 'DUAL') {
+          const arr = o.areas || [o.area];
+          if (!(arr.includes('C') && (arr.includes('A') || arr.includes('B')))) return false;
+        } else if (pickerAreaFilter !== 'ALL' && !(o.areas ? o.areas.includes(pickerAreaFilter) : o.area === pickerAreaFilter)) return false;
         if (search) {
           const str = (o.name + ' ' + (o.id_code || '') + ' ' + o.doors.join(' ')).toLowerCase();
           if (!str.includes(search)) return false;
